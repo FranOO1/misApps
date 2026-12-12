@@ -6,9 +6,9 @@ J=${ANDROID_JAR:-$ANDROID_HOME/platforms/android-35/android.jar}
 T=$(mktemp -d)
 mkdir "$T/classes"
 if [ -n "${ECJ:-}" ]; then
- java -jar "$ECJ" -1.8 -proc:none -classpath "$J" -d "$T/classes" Main.java
+ java -jar "$ECJ" -1.8 -proc:none -classpath "$J" -d "$T/classes" Main.java Updates.java ApkProvider.java
 else
- javac -source 8 -target 8 -classpath "$J" -d "$T/classes" Main.java
+ javac -source 8 -target 8 -classpath "$J" -d "$T/classes" Main.java Updates.java ApkProvider.java
 fi
 "$B/d8" --min-api 26 --lib "$J" --output "$T" "$T"/classes/es/franoo/midieta/*.class
 "$B/aapt" package -M AndroidManifest.xml -S res -A assets -I "$J" -F "$T/base.apk"

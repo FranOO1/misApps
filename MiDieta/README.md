@@ -31,3 +31,9 @@ Hoy muestra el último pesaje disponible, su diferencia respecto al inicio confi
 En Precocinados se filtra localmente por nombre, marca y categoría. Al pulsar «Buscar más en Open Food Facts» se envía la consulta al servicio de búsqueda, limitada a platos preparados comercializados en España. Las fotos de productos se descargan cuando hay conexión. Revisa las kcal y si corresponden a 100 g, 100 ml o un envase antes de registrar.
 
 La base derivada assets/prepared.js se distribuye bajo [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), © colaboradores de Open Food Facts. Para actualizarla descarga las páginas 1 a 5 de https://search.openfoodfacts.org/search con q=countries:"en:spain" AND categories:"en:meals", langs=es, page_size=100, sort_by=-popularity_key y fields=code,product_name,product_name_es,brands,nutriments,image_front_small_url,categories. Ejecuta python prepared.py con las rutas de los JSON en orden.
+
+## Actualizaciones desde 1.2
+
+La app consulta version.json al arrancar y desde Ajustes. Descarga el APK solo tras confirmar y comprueba su SHA-256, paquete, versión superior y certificado antes de abrir el instalador. Android puede pedir permiso para instalar aplicaciones desde Mi Dieta. No desinstales la versión anterior.
+
+Para activar Actions, configura MIDIETA_KEYSTORE_BASE64 en los secretos de Actions del repositorio con el contenido de la clave original codificado en base64. Es privado. No lo incluyas en Git ni en registros. La publicación se ejecuta en main al modificar MiDieta o desde Run workflow. El código de versión es 3 más el número de ejecución. El canal midieta-stable publica el APK y después sus metadatos. El tag identifica el canal y permanece en el commit inicial.
