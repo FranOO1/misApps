@@ -92,7 +92,13 @@ function restoreBackup(text) {
     )
       return;
     localStorage.setItem("dieta", JSON.stringify(data));
-    location.reload();
+    for (const k of Object.keys(db)) delete db[k];
+    Object.assign(db,data);
+    day = weekDay = date();
+    mine = packed = false;
+    query = "";
+    category = "Todas";
+    root(0);
   } catch {
     alert(
       "No se pudo importar la copia. Comprueba el formato y el espacio libre. Tus datos se conservan.",

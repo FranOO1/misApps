@@ -277,12 +277,15 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as profile:
     backup = p.evaluate(
         """() => {window.Files={exportData:s=>window.snapshot=s};exportBackup();return snapshot}"""
     )
-    p.evaluate("localStorage.clear()")
+    p.evaluate("localStorage.clear();db.days={};db.products={};settings()")
     p.on("dialog", lambda dialog: dialog.accept())
-    with p.expect_navigation():
-        p.evaluate("s=>{setTimeout(()=>restoreBackup(s),10)}", backup)
-    p.wait_for_load_state("load")
-    assert state() == before
+    p.evaluate("s=>restoreBackup(s)", backup)
+    assert p.inner_text("h1") == "Mi Dieta"
+    assert p.evaluate("db") == state() == before
+    tap("＋ Añadir comida")
+    tap("Añadir")
+    assert state()["days"][today][:-1] == before["days"][today]
+    before = state()
     ctx.close()
     launch()
     assert state() == before

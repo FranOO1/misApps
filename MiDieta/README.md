@@ -44,7 +44,7 @@ La base derivada assets/prepared.js se distribuye bajo [ODbL 1.0](https://openda
 
 La app consulta version.json al arrancar y desde Ajustes. Descarga el APK solo tras confirmar y comprueba su SHA-256, paquete, versión superior y certificado antes de abrir el instalador. Android puede pedir permiso para instalar aplicaciones desde Mi Dieta. No desinstales la versión anterior.
 
-Para activar Actions, configura MIDIETA_KEYSTORE_BASE64 en los secretos de Actions del repositorio con el contenido de la clave original codificado en base64. Es privado. No lo incluyas en Git ni en registros. La publicación se ejecuta en main al modificar MiDieta o desde Run workflow. El código de versión es 6 más el número de ejecución. La rama independiente midieta-stable publica el APK y sus metadatos juntos.
+Para activar Actions, configura MIDIETA_KEYSTORE_BASE64 en los secretos de Actions del repositorio con el contenido de la clave original codificado en base64. Es privado. No lo incluyas en Git ni en registros. La publicación se ejecuta en main al modificar MiDieta o desde Run workflow. El código de versión es 7 más el número de ejecución. La rama independiente midieta-stable publica el APK y sus metadatos juntos.
 
 ## Versión 1.3
 

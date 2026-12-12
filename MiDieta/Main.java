@@ -25,7 +25,7 @@ public class Main extends Activity {
         settings.setJavaScriptEnabled(true);
         settings.setAllowFileAccess(false);
         settings.setAllowContentAccess(false);
-        settings.setUserAgentString(settings.getUserAgentString()+" MiDieta/2.0 (github.com/FranOO1/misApps)");
+        settings.setUserAgentString(settings.getUserAgentString()+" MiDieta/2.0.1 (github.com/FranOO1/misApps)");
         web.setWebViewClient(new WebViewClient(){
             public boolean shouldOverrideUrlLoading(WebView w, WebResourceRequest r){ return true; }
             public WebResourceResponse shouldInterceptRequest(WebView w, WebResourceRequest r){
