@@ -83,13 +83,14 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as profile:
     p.screenshot(path='/tmp/home.png')
     tap('Recetas')
     tap('Recetas de diario')
-    assert p.evaluate('defaults.length===107 && defaults.every(r=>batch(r)>0)')
+    assert p.evaluate('defaults.length===171 && defaults.every(r=>batch(r)>0)')
     fill('find','salmon')
     assert p.locator('.card').count()==4
     p.screenshot(path='/tmp/med.png')
     fill('find','')
-    p.locator('select').select_option(label='Arroces')
-    assert p.locator('.card').count()==12
+    tap('Ver todas las categorías')
+    p.locator('.categoryGrid button').filter(has_text='Arroces').tap()
+    assert p.locator('.card').count()==16
     tap('Precocinados')
     fill('find','gazpacho')
     p.locator('#catalog .item').first.tap()
@@ -97,5 +98,44 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as profile:
     tap('Guardar producto y continuar')
     p.locator('footer button').first.tap()
     assert len(state()['products'])==1
+    tap('＋ Añadir comida')
+    tap('Bebidas')
+    fill('search','cafe')
+    assert 'Café con leche' in p.inner_text('#results')
+    p.screenshot(path='/tmp/bebidas.png')
+    p.locator('.item').filter(has_text='Café solo').first.tap()
+    tap('150 ml')
+    p.locator('footer button').first.tap()
+    assert state()['days'][today][-1]['unit']=='ml'
+    tap('＋ Añadir comida')
+    tap('Bebidas')
+    tap('Refresco')
+    p.locator('.item').filter(has_text='Refresco de cola').first.tap()
+    tap('330 ml')
+    p.locator('footer button').first.tap()
+    assert state()['days'][today][-1]['q']==330
+    tap('Recetas')
+    tap('Recetas de diario')
+    fill('find','cafe leche')
+    assert p.locator('.card').count()>=2
+    tap('Limpiar filtros')
+    tap('Ver todas las categorías')
+    p.screenshot(path='/tmp/categorias.png')
+    tap('Hoy')
+    tap('＋ Añadir comida')
+    tap('Bebidas')
+    fill('search','cola zero')
+    def drink_response(route):
+        assert 'en%3Abeverages' in route.request.url and 'en%3Ameals' not in route.request.url
+        route.fulfill(json={'hits':[{'code':'1234567890123','product_name':'Cola Zero prueba','categories':['en:beverages'],'nutriments':{'energy-kcal_100g':0}}],'page_count':1})
+    p.route('https://search.openfoodfacts.org/**',drink_response)
+    tap('Buscar en Open Food Facts')
+    p.locator('#online .item').first.tap()
+    assert p.locator('#k').input_value()=='0'
+    assert p.locator('select').input_value()=='100 ml'
+    tap('Guardar producto y continuar')
+    tap('330 ml')
+    p.locator('footer button').first.tap()
+    assert state()['days'][today][-1]['kcal']==0
     print('OK')
     ctx.close()

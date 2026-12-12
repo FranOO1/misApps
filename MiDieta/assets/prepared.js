@@ -2657,6 +2657,12 @@ const prepared = {
   141.0,
   "https://images.openfoodfacts.org/images/products/20224547/front_fr.45.200.jpg"
  ],
+ "3560070339679": [
+  "Velouté de puerro y patata",
+  "Carrefour",
+  0.0,
+  "https://images.openfoodfacts.org/images/products/356/007/033/9679/front_fr.41.200.jpg"
+ ],
  "3560070823840": [
   "Espelta & lentejas Guisantes & soja",
   "Carrefour",
@@ -2860,5 +2866,2686 @@ const prepared = {
   "Carrefour",
   102.0,
   "https://images.openfoodfacts.org/images/products/324/541/348/7063/front_fr.42.200.jpg"
+ ],
+ "5060335635808": [
+  "Monster Ultra White",
+  "monster",
+  2.0,
+  "https://images.openfoodfacts.org/images/products/506/033/563/5808/front_fr.62.200.jpg",
+  "Bebidas"
+ ],
+ "9002490100070": [
+  "Bebida Energética Original Lata",
+  "red-bull",
+  46.0,
+  "https://images.openfoodfacts.org/images/products/900/249/010/0070/front_es.282.200.jpg",
+  "Bebidas"
+ ],
+ "9002490205973": [
+  "25 cl Red Bull - Energy Drink",
+  "Red Bull GmbH",
+  46.0,
+  "https://images.openfoodfacts.org/images/products/900/249/020/5973/front_fr.103.200.jpg",
+  "Bebidas"
+ ],
+ "50112784": [
+  "Aquarius Limón",
+  "",
+  19.2,
+  "https://images.openfoodfacts.org/images/products/50112784/front_en.145.200.jpg",
+  "Bebidas"
+ ],
+ "5999884034469": [
+  "HELL",
+  "Hell",
+  46.0,
+  null,
+  "Bebidas"
+ ],
+ "5060335632302": [
+  "Monster Energy",
+  "Monster Energy",
+  37.0,
+  "https://images.openfoodfacts.org/images/products/506/033/563/2302/front_fr.108.200.jpg",
+  "Bebidas"
+ ],
+ "6430056289779": [
+  "Live Fit Sparkling Raspberry Peach Flavour",
+  "Celsuis",
+  3.0,
+  "https://images.openfoodfacts.org/images/products/643/005/628/9779/front_fr.25.200.jpg",
+  "Bebidas"
+ ],
+ "5060337501316": [
+  "Monster Energy Zero Ultra White",
+  "Monster Energy Ltd",
+  2.2,
+  "https://images.openfoodfacts.org/images/products/506/033/750/1316/front_es.145.200.jpg",
+  "Bebidas"
+ ],
+ "0889392000313": [
+  "SPARKLING ORANGE",
+  "CELSIUS",
+  2.8178380419407,
+  "https://images.openfoodfacts.org/images/products/088/939/200/0313/front_en.114.200.jpg",
+  "Bebidas"
+ ],
+ "4056489005568": [
+  "Kong Strong Wild Power Energy Drink Classic",
+  "Kong Strong",
+  20.0,
+  "https://images.openfoodfacts.org/images/products/405/648/900/5568/front_fr.113.200.jpg",
+  "Bebidas"
+ ],
+ "8445291046856": [
+  "MAISON PERRIER ENERGIZE Boisson énergisante saveur Mûre 25cl",
+  "maison-perrier",
+  12.0,
+  "https://images.openfoodfacts.org/images/products/844/529/104/6856/front_fr.35.200.jpg",
+  "Bebidas"
+ ],
+ "0842595135077": [
+  "Peach Mango Bloom Sparkling Energy",
+  "Bloom",
+  2.8178380419407,
+  "https://images.openfoodfacts.org/images/products/084/259/513/5077/front_en.33.200.jpg",
+  "Bebidas"
+ ],
+ "5449000348074": [
+  "Extra Manzana Kiwi",
+  "Aquarius",
+  19.0909090909091,
+  "https://images.openfoodfacts.org/images/products/544/900/034/8074/front_es.10.200.jpg",
+  "Bebidas"
+ ],
+ "5060639121915": [
+  "Monster Mango loco",
+  "Monster Energy",
+  48.0,
+  "https://images.openfoodfacts.org/images/products/506/063/912/1915/front_es.23.200.jpg",
+  "Bebidas"
+ ],
+ "5449000345752": [
+  "Powerade",
+  "Powerade",
+  17.0,
+  "https://images.openfoodfacts.org/images/products/544/900/034/5752/front_sv.3.200.jpg",
+  "Bebidas"
+ ],
+ "5060166690380": [
+  "Bebida energética",
+  "Monster Energy Ltd",
+  47.0,
+  "https://images.openfoodfacts.org/images/products/506/016/669/0380/front_es.100.200.jpg",
+  "Bebidas"
+ ],
+ "5056784910788": [
+  "Monster Ultra fantasy Ruby red",
+  "Monster Energy",
+  3.0,
+  "https://images.openfoodfacts.org/images/products/505/678/491/0788/front_it.9.200.jpg",
+  "Bebidas"
+ ],
+ "0611269101713": [
+  "Red Bull Sugarfree",
+  "Red Bull",
+  4.02548291705815,
+  "https://images.openfoodfacts.org/images/products/061/126/910/1713/front_en.68.200.jpg",
+  "Bebidas"
+ ],
+ "4335619153127": [
+  "Kong Strong Energy Pineapple",
+  "Kong Strong",
+  2.0,
+  "https://images.openfoodfacts.org/images/products/433/561/915/3127/front_en.3.200.jpg",
+  "Bebidas"
+ ],
+ "8402001042812": [
+  "Energy Drink Zero",
+  "Energy Drink",
+  2.2,
+  "https://images.openfoodfacts.org/images/products/840/200/104/2812/front_es.3.200.jpg",
+  "Bebidas"
+ ],
+ "9002490245931": [
+  "Red Bull Zero",
+  "Red Bull",
+  2.0,
+  "https://images.openfoodfacts.org/images/products/900/249/024/5931/front_es.45.200.jpg",
+  "Bebidas"
+ ],
+ "9002490100490": [
+  "Red Bull",
+  "Red Bull",
+  46.0,
+  "https://images.openfoodfacts.org/images/products/900/249/010/0490/front_en.67.200.jpg",
+  "Bebidas"
+ ],
+ "5060166697365": [
+  "Absolutely Zero",
+  "Monster Energy",
+  16.0,
+  "https://images.openfoodfacts.org/images/products/506/016/669/7365/front_es.16.200.jpg",
+  "Bebidas"
+ ],
+ "5060517882976": [
+  "monster",
+  "Monster Energy",
+  36.0,
+  "https://images.openfoodfacts.org/images/products/506/051/788/2976/front_en.58.200.jpg",
+  "Bebidas"
+ ],
+ "5060337502290": [
+  "Monster Energy Ultra",
+  "Monster Energy",
+  2.0,
+  "https://images.openfoodfacts.org/images/products/506/033/750/2290/front_en.8.200.jpg",
+  "Bebidas"
+ ],
+ "9002490243302": [
+  "redbull coco",
+  "Red Bull",
+  45.0,
+  "https://images.openfoodfacts.org/images/products/900/249/024/3302/front_es.30.200.jpg",
+  "Bebidas"
+ ],
+ "9002490250157": [
+  "The Red Edition Sabor Sandía",
+  "Red Bull",
+  45.0,
+  "https://images.openfoodfacts.org/images/products/900/249/025/0157/front_es.31.200.jpg",
+  "Bebidas"
+ ],
+ "8402001031908": [
+  "KATRINE",
+  "Energy Drink",
+  2.3,
+  "https://images.openfoodfacts.org/images/products/840/200/103/1908/front_es.3.200.jpg",
+  "Bebidas"
+ ],
+ "8480000285768": [
+  "Isodrink sabor cítrico",
+  "MERCADONA",
+  18.0,
+  "https://images.openfoodfacts.org/images/products/848/000/028/5768/front_es.25.200.jpg",
+  "Bebidas"
+ ],
+ "8480012007242": [
+  "Blue Chameleon, Bebida energética",
+  "Blue Chameleon",
+  46.0,
+  "https://images.openfoodfacts.org/images/products/848/001/200/7242/front_es.24.200.jpg",
+  "Bebidas"
+ ],
+ "9002490207618": [
+  "Red Bull",
+  "Red Bull",
+  46.0,
+  "https://images.openfoodfacts.org/images/products/900/249/020/7618/front_es.42.200.jpg",
+  "Bebidas"
+ ],
+ "9002490275501": [
+  "Redbull the winter edition",
+  "Red Bull",
+  1.2,
+  "https://images.openfoodfacts.org/images/products/900/249/027/5501/front_es.13.200.jpg",
+  "Bebidas"
+ ],
+ "7611612221023": [
+  "power king 33cl",
+  "EMD AG",
+  45.5,
+  "https://images.openfoodfacts.org/images/products/761/161/222/1023/front_es.80.200.jpg",
+  "Bebidas"
+ ],
+ "5060166692483": [
+  "Monster",
+  "Monster",
+  47.0,
+  "https://images.openfoodfacts.org/images/products/506/016/669/2483/front_en.39.200.jpg",
+  "Bebidas"
+ ],
+ "5060947549487": [
+  "Monster Energy Zero Sugar",
+  "Monster Energy Ltd",
+  3.0,
+  "https://images.openfoodfacts.org/images/products/506/094/754/9487/front_es.36.200.jpg",
+  "Bebidas"
+ ],
+ "5060466513389": [
+  "Burn Energy Drink",
+  "Energy Beverages Europe Limited",
+  63.0,
+  "https://images.openfoodfacts.org/images/products/506/046/651/3389/front_es.37.200.jpg",
+  "Bebidas"
+ ],
+ "8410409012474": [
+  "Rockstar Punched Energy   Guava",
+  "CIA. DE BEBIDAS PEPSICO S.L.",
+  64.0,
+  "https://images.openfoodfacts.org/images/products/841/040/901/2474/front_es.12.200.jpg",
+  "Bebidas"
+ ],
+ "8402001036224": [
+  "sunset",
+  "hacendado",
+  2.1,
+  null,
+  "Bebidas"
+ ],
+ "8480000282668": [
+  "Bebida energética Energy Drink",
+  "hacendado",
+  47.5,
+  "https://images.openfoodfacts.org/images/products/848/000/028/2668/front_es.30.200.jpg",
+  "Bebidas"
+ ],
+ "5060335632272": [
+  "Monster Energy Absolutely Zero Sugar",
+  "Monster Energy",
+  3.0,
+  "https://images.openfoodfacts.org/images/products/506/033/563/2272/front_es.69.200.jpg",
+  "Bebidas"
+ ],
+ "5056784900826": [
+  "Ultra Strawberry Dreams",
+  "Monster",
+  2.0,
+  "https://images.openfoodfacts.org/images/products/505/678/490/0826/front_es.4.200.jpg",
+  "Bebidas"
+ ],
+ "8402001001673": [
+  "Bebida energética Zero",
+  "hacendado",
+  2.2,
+  "https://images.openfoodfacts.org/images/products/840/200/100/1673/front_es.21.200.jpg",
+  "Bebidas"
+ ],
+ "5060639121700": [
+  "Monster Juiced",
+  "Monster Energy Monster",
+  48.0,
+  "https://images.openfoodfacts.org/images/products/506/063/912/1700/front_pl.69.200.jpg",
+  "Bebidas"
+ ],
+ "5060896625669": [
+  "MONSTER Energy Zero sugar full throttle",
+  "Monster",
+  14.0,
+  "https://images.openfoodfacts.org/images/products/506/089/662/5669/front_es.6.200.jpg",
+  "Bebidas"
+ ],
+ "0842595135060": [
+  "sparkling energy",
+  "Bloom",
+  2.8178380419407,
+  "https://images.openfoodfacts.org/images/products/084/259/513/5060/front_en.36.200.jpg",
+  "Bebidas"
+ ],
+ "5060751211600": [
+  "Ultra paradise",
+  "Monster",
+  3.0,
+  "https://images.openfoodfacts.org/images/products/506/075/121/1600/front_es.21.200.jpg",
+  "Bebidas"
+ ],
+ "5906395587827": [
+  "Fast Power Energy Drink",
+  "fast power",
+  46.0,
+  "https://images.openfoodfacts.org/images/products/590/639/558/7827/front_es.3.200.jpg",
+  "Bebidas"
+ ],
+ "0070847036043": [
+  "Monster Energy Zero Ultra",
+  "Monster Energy",
+  4.0,
+  "https://images.openfoodfacts.org/images/products/007/084/703/6043/front_es.18.200.jpg",
+  "Bebidas"
+ ],
+ "8480000282644": [
+  "Energy Drink",
+  "hacendado",
+  48.0,
+  "https://images.openfoodfacts.org/images/products/848/000/028/2644/front_es.38.200.jpg",
+  "Bebidas"
+ ],
+ "7501125174797": [
+  "Electrolit",
+  "PiSA",
+  22.222222222222,
+  "https://images.openfoodfacts.org/images/products/750/112/517/4797/front_es.26.200.jpg",
+  "Bebidas"
+ ],
+ "8402001018855": [
+  "Furious Zero Energy Drink",
+  "hacendado",
+  2.9,
+  "https://images.openfoodfacts.org/images/products/840/200/101/8855/front_en.15.200.jpg",
+  "Bebidas"
+ ],
+ "4056489121619": [
+  "Bebida isotónica",
+  "freeway",
+  20.0,
+  "https://images.openfoodfacts.org/images/products/405/648/912/1619/front_es.4.200.jpg",
+  "Bebidas"
+ ],
+ "5060896623863": [
+  "Monster energy ultra gold",
+  "Monster Energy",
+  2.0,
+  "https://images.openfoodfacts.org/images/products/506/089/662/3863/front_fr.15.200.jpg",
+  "Bebidas"
+ ],
+ "8480000403223": [
+  "Bebida energética Furious",
+  "hacendado",
+  48.0,
+  "https://images.openfoodfacts.org/images/products/848/000/040/3223/front_es.17.200.jpg",
+  "Bebidas"
+ ],
+ "5449000171801": [
+  "Aquarius zero azucar",
+  "Aquarius",
+  1.0,
+  "https://images.openfoodfacts.org/images/products/544/900/017/1801/front_es.81.200.jpg",
+  "Bebidas"
+ ],
+ "8402001014291": [
+  "Bebida energética zero watermelon",
+  "MERCADONA",
+  0.48,
+  "https://images.openfoodfacts.org/images/products/840/200/101/4291/front_es.34.200.jpg",
+  "Bebidas"
+ ],
+ "8480000403230": [
+  "Full Tropic Energy Drink",
+  "hacendado",
+  48.0,
+  "https://images.openfoodfacts.org/images/products/848/000/040/3230/front_es.7.200.jpg",
+  "Bebidas"
+ ],
+ "9002490264222": [
+  "Redbull Summer Edition",
+  "Red Bull",
+  45.0,
+  "https://images.openfoodfacts.org/images/products/900/249/026/4222/front_es.8.200.jpg",
+  "Bebidas"
+ ],
+ "42117469": [
+  "Blood Orange - Powerade",
+  "Powerade",
+  17.0,
+  "https://images.openfoodfacts.org/images/products/42117469/front_de.31.200.jpg",
+  "Bebidas"
+ ],
+ "5061013944748": [
+  "Bad Apple",
+  "Monster",
+  35.8,
+  "https://images.openfoodfacts.org/images/products/506/101/394/4748/front_es.22.200.jpg",
+  "Bebidas"
+ ],
+ "8410494301224": [
+  "Rockstar",
+  "",
+  4.0,
+  "https://images.openfoodfacts.org/images/products/841/049/430/1224/front_es.3.200.jpg",
+  "Bebidas"
+ ],
+ "9002490251987": [
+  "Red Bull Fruta Dragón Green Edition",
+  "Red Bull",
+  45.0,
+  "https://images.openfoodfacts.org/images/products/900/249/025/1987/front_de.19.200.jpg",
+  "Bebidas"
+ ],
+ "54492653": [
+  "Powerade Ice Storm sur",
+  "Coca-Cola Company",
+  18.0,
+  "https://images.openfoodfacts.org/images/products/54492653/front_en.306.200.jpg",
+  "Bebidas"
+ ],
+ "5060896621548": [
+  "Ultra Watermelon",
+  "Monster Energy",
+  3.0,
+  "https://images.openfoodfacts.org/images/products/506/089/662/1548/front_es.34.200.jpg",
+  "Bebidas"
+ ],
+ "5060639127375": [
+  "Monster Energy Ultra Paradise",
+  "Monster",
+  3.0,
+  "https://images.openfoodfacts.org/images/products/506/063/912/7375/front_es.32.200.jpg",
+  "Bebidas"
+ ],
+ "54492806": [
+  "Boisson goût citron",
+  "Powerade",
+  16.0,
+  "https://images.openfoodfacts.org/images/products/54492806/front_fr.46.200.jpg",
+  "Bebidas"
+ ],
+ "7611612222051": [
+  "Energy Powerking 500ml",
+  "EMD AG",
+  45.0,
+  "https://images.openfoodfacts.org/images/products/761/161/222/2051/front_es.3.200.jpg",
+  "Bebidas"
+ ],
+ "8423453690048": [
+  "Contact Energy Light",
+  "Contact",
+  15.0,
+  "https://images.openfoodfacts.org/images/products/842/345/369/0048/front_fr.42.200.jpg",
+  "Bebidas"
+ ],
+ "8436568782072": [
+  "Eneryeti de limon",
+  "eneryeti",
+  2.0,
+  "https://images.openfoodfacts.org/images/products/843/656/878/2072/front_es.8.200.jpg",
+  "Bebidas"
+ ],
+ "7501125104688": [
+  "Suero rehidratante Electrolit sabor naranja mandarina",
+  "Electrolit",
+  20.0,
+  "https://images.openfoodfacts.org/images/products/750/112/510/4688/front_es.23.200.jpg",
+  "Bebidas"
+ ],
+ "5060166697778": [
+  "Rehab",
+  "Monster Energy",
+  10.0,
+  "https://images.openfoodfacts.org/images/products/506/016/669/7778/front_fr.39.200.jpg",
+  "Bebidas"
+ ],
+ "5060751213550": [
+  "Monarch",
+  "Monster Energy",
+  44.0,
+  "https://images.openfoodfacts.org/images/products/506/075/121/3550/front_es.16.200.jpg",
+  "Bebidas"
+ ],
+ "8437015031033": [
+  "Eneryeti",
+  "",
+  57.0,
+  "https://images.openfoodfacts.org/images/products/843/701/503/1033/front_es.3.200.jpg",
+  "Bebidas"
+ ],
+ "9002490213169": [
+  "Red Bull grande Energy Drink",
+  "Red Bull",
+  46.0,
+  "https://images.openfoodfacts.org/images/products/900/249/021/3169/front_fr.15.200.jpg",
+  "Bebidas"
+ ],
+ "5054267000162": [
+  "Lucozade",
+  "Lucozade",
+  35.0,
+  "https://images.openfoodfacts.org/images/products/505/426/700/0162/front_en.3.200.jpg",
+  "Bebidas"
+ ],
+ "5060335634214": [
+  "Monster Energy",
+  "Monster Energy",
+  47.0,
+  "https://images.openfoodfacts.org/images/products/506/033/563/4214/front_es.11.200.jpg",
+  "Bebidas"
+ ],
+ "5060751213512": [
+  "Monster Energy Ultra Fiesta Mango",
+  "Monster Energy",
+  3.0,
+  "https://images.openfoodfacts.org/images/products/506/075/121/3512/front_es.32.200.jpg",
+  "Bebidas"
+ ],
+ "5060896627014": [
+  "White pineapple",
+  "monster",
+  27.0,
+  "https://images.openfoodfacts.org/images/products/506/089/662/7014/front_es.14.200.jpg",
+  "Bebidas"
+ ],
+ "8480000279446": [
+  "Bebida energética zero",
+  "hacendado",
+  2.8,
+  "https://images.openfoodfacts.org/images/products/848/000/027/9446/front_es.46.200.jpg",
+  "Bebidas"
+ ],
+ "5060166690427": [
+  "Monster energy RIPPER Juiced",
+  "Monster Energy",
+  37.0,
+  "https://images.openfoodfacts.org/images/products/506/016/669/0427/front_fr.29.200.jpg",
+  "Bebidas"
+ ],
+ "5060166693015": [
+  "Monster",
+  "monster",
+  47.0,
+  null,
+  "Bebidas"
+ ],
+ "5060517884338": [
+  "Punch bebida energética con taurina y ginseng",
+  "Monster Energy",
+  38.0,
+  "https://images.openfoodfacts.org/images/products/506/051/788/4338/front_pt.43.200.jpg",
+  "Bebidas"
+ ],
+ "7501125104268": [
+  "Electrolit",
+  "Electrolit",
+  20.0,
+  "https://images.openfoodfacts.org/images/products/750/112/510/4268/front_es.15.200.jpg",
+  "Bebidas"
+ ],
+ "5060751214267": [
+  "ULTRA FIESTA MANGO",
+  "monster-energy",
+  3.0,
+  "https://images.openfoodfacts.org/images/products/506/075/121/4267/front_es.3.200.jpg",
+  "Bebidas"
+ ],
+ "8480012022665": [
+  "Blue chamaleon light",
+  "Blue Chameleon",
+  3.0,
+  "https://images.openfoodfacts.org/images/products/848/001/202/2665/front_es.20.200.jpg",
+  "Bebidas"
+ ],
+ "5060337500982": [
+  "Monster energy ultra",
+  "monster",
+  2.0,
+  "https://images.openfoodfacts.org/images/products/506/033/750/0982/front_es.31.200.jpg",
+  "Bebidas"
+ ],
+ "5449000265098": [
+  "Coca-Cola energy",
+  "Coca-Cola",
+  42.0,
+  "https://images.openfoodfacts.org/images/products/544/900/026/5098/front_nl.82.200.jpg",
+  "Bebidas"
+ ],
+ "5060608745500": [
+  "Reign Sour Apple",
+  "REIGN",
+  3.0,
+  "https://images.openfoodfacts.org/images/products/506/060/874/5500/front_es.3.200.jpg",
+  "Bebidas"
+ ],
+ "8714800018920": [
+  "Energy DRINK* Light**",
+  "Carrefour",
+  6.0,
+  null,
+  "Bebidas"
+ ],
+ "5000112640168": [
+  "Energy",
+  "Coca Cola",
+  42.0,
+  "https://images.openfoodfacts.org/images/products/500/011/264/0168/front_de.37.200.jpg",
+  "Bebidas"
+ ],
+ "5060639126743": [
+  "Monster Hydrosport",
+  "monster",
+  2.0,
+  "https://images.openfoodfacts.org/images/products/506/063/912/6743/front_es.15.200.jpg",
+  "Bebidas"
+ ],
+ "20193157": [
+  "Colossus",
+  "Freeway up",
+  39.0,
+  null,
+  "Bebidas"
+ ],
+ "5060639129287": [
+  "ULTRA PARADISE",
+  "",
+  3.0,
+  "https://images.openfoodfacts.org/images/products/506/063/912/9287/front_es.3.200.jpg",
+  "Bebidas"
+ ],
+ "5060751218616": [
+  "Nitro",
+  "monster",
+  47.0,
+  "https://images.openfoodfacts.org/images/products/506/075/121/8616/front_es.19.200.jpg",
+  "Bebidas"
+ ],
+ "1007084701235": [
+  "Bebida Energética",
+  "monster",
+  47.0,
+  "https://images.openfoodfacts.org/images/products/100/708/470/1235/front_es.16.200.jpg",
+  "Bebidas"
+ ],
+ "5060337500166": [
+  "Monster energy ultra",
+  "monster",
+  2.0,
+  "https://images.openfoodfacts.org/images/products/506/033/750/0166/front_es.4.200.jpg",
+  "Bebidas"
+ ],
+ "5060608745470": [
+  "Monster Reign Razzle Berry",
+  "monster",
+  3.0,
+  "https://images.openfoodfacts.org/images/products/506/060/874/5470/front_es.32.200.jpg",
+  "Bebidas"
+ ],
+ "4056489028109": [
+  "Bio ginger shot",
+  "LIDL",
+  35.0,
+  "https://images.openfoodfacts.org/images/products/405/648/902/8109/front_fr.328.200.jpg",
+  "Bebidas"
+ ],
+ "4056489791799": [
+  "BIO Ginger Mango-Lime Shot",
+  "solevita",
+  47.0,
+  "https://images.openfoodfacts.org/images/products/405/648/979/1799/front_en.59.200.jpg",
+  "Bebidas"
+ ],
+ "8410707000241": [
+  "Disfruta Frutas Y Vitaminas Brik imp",
+  "Juver",
+  22.0,
+  "https://images.openfoodfacts.org/images/products/841/070/700/0241/front_es.30.200.jpg",
+  "Bebidas"
+ ],
+ "3560070483471": [
+  "Zumo natural de limón",
+  "carrefour-bio",
+  27.0,
+  "https://images.openfoodfacts.org/images/products/356/007/048/3471/front_fr.76.200.jpg",
+  "Bebidas"
+ ],
+ "3596710354238": [
+  "Avoine Bio",
+  "Auchan Bio",
+  43.0,
+  "https://images.openfoodfacts.org/images/products/359/671/035/4238/front_fr.123.200.jpg",
+  "Bebidas"
+ ],
+ "8410261643014": [
+  "Simon Life Mandarina",
+  "Don Simón",
+  20.0,
+  null,
+  "Bebidas"
+ ],
+ "8480000390103": [
+  "Zumo pura naranja - Hacendado",
+  "MERCADONA",
+  44.0,
+  "https://images.openfoodfacts.org/images/products/848/000/039/0103/front_es.60.200.jpg",
+  "Bebidas"
+ ],
+ "3560070820597": [
+  "100% zumo natural ZUMO DE MANZANA",
+  "carrefour-bio",
+  43.0,
+  "https://images.openfoodfacts.org/images/products/356/007/082/0597/front_fr.139.200.jpg",
+  "Bebidas"
+ ],
+ "8402001019807": [
+  "Agua de Coco",
+  "MERCADONA",
+  20.0,
+  "https://images.openfoodfacts.org/images/products/840/200/101/9807/front_pt.8.200.jpg",
+  "Bebidas"
+ ],
+ "3560070275267": [
+  "100% ZUMO NATURAL Manzana",
+  "CMI (Carrefour Marchandises Internationales)",
+  41.0,
+  "https://images.openfoodfacts.org/images/products/356/007/027/5267/front_fr.100.200.jpg",
+  "Bebidas"
+ ],
+ "3596710307555": [
+  "Soja Bio",
+  "Auchan Bio",
+  38.0,
+  "https://images.openfoodfacts.org/images/products/359/671/030/7555/front_fr.139.200.jpg",
+  "Bebidas"
+ ],
+ "4056489009412": [
+  "Lime Juice - Solevita",
+  "LIDL",
+  28.0,
+  "https://images.openfoodfacts.org/images/products/405/648/900/9412/front_fr.17.200.jpg",
+  "Bebidas"
+ ],
+ "3560070820542": [
+  "100% Zumo natural Naranja Sin pulpa",
+  "carrefour-bio",
+  44.0,
+  "https://images.openfoodfacts.org/images/products/356/007/082/0542/front_fr.159.200.jpg",
+  "Bebidas"
+ ],
+ "8480000390325": [
+  "Zumo naranja 100% exprimido con pulpa",
+  "MERCADONA",
+  44.0,
+  "https://images.openfoodfacts.org/images/products/848/000/039/0325/front_es.19.200.jpg",
+  "Bebidas"
+ ],
+ "8410261775142": [
+  "Frutas Mezcladas",
+  "Rostoy",
+  53.0,
+  "https://images.openfoodfacts.org/images/products/841/026/177/5142/front_fr.13.200.jpg",
+  "Bebidas"
+ ],
+ "8410261775029": [
+  "Rostoy melocotón 1l",
+  "J. GARCIA CARRION S.A.",
+  55.0,
+  "https://images.openfoodfacts.org/images/products/841/026/177/5029/front_fr.16.200.jpg",
+  "Bebidas"
+ ],
+ "20659547": [
+  "Anti oxidante",
+  "solevita",
+  45.0,
+  "https://images.openfoodfacts.org/images/products/20659547/front_es.19.200.jpg",
+  "Bebidas"
+ ],
+ "3560070823246": [
+  "100% zumo natural zumo de naranja sin pulpa",
+  "Carrefour",
+  38.0,
+  "https://images.openfoodfacts.org/images/products/356/007/082/3246/front_fr.112.200.jpg",
+  "Bebidas"
+ ],
+ "8410261641416": [
+  "Naranja Simon Light",
+  "J. GARCIA CARRION S.A.",
+  20.0,
+  "https://images.openfoodfacts.org/images/products/841/026/164/1416/front_pt.60.200.jpg",
+  "Bebidas"
+ ],
+ "3560070478637": [
+  "100% zumo natural naranja sin pulpa",
+  "CARREFOUR FRANCE",
+  39.0,
+  "https://images.openfoodfacts.org/images/products/356/007/047/8637/front_fr.143.200.jpg",
+  "Bebidas"
+ ],
+ "3560071252526": [
+  "ZUMO DE NARANJA con pulpa 100% zumo natural",
+  "carrefour-bio",
+  40.0,
+  "https://images.openfoodfacts.org/images/products/356/007/125/2526/front_fr.60.200.jpg",
+  "Bebidas"
+ ],
+ "3560070717712": [
+  "100% zumo natural naranja con pulpa",
+  "Carrefour",
+  38.0,
+  "https://images.openfoodfacts.org/images/products/356/007/071/7712/front_fr.98.200.jpg",
+  "Bebidas"
+ ],
+ "8480000049032": [
+  "Limón exprimido",
+  "hacendado",
+  29.0,
+  "https://images.openfoodfacts.org/images/products/848/000/004/9032/front_es.127.200.jpg",
+  "Bebidas"
+ ],
+ "3560070479900": [
+  "100% zumo natural tomate",
+  "Carrefour",
+  12.0,
+  "https://images.openfoodfacts.org/images/products/356/007/047/9900/front_fr.60.200.jpg",
+  "Bebidas"
+ ],
+ "8402001024900": [
+  "Fruta + leche tropical sin azúcares añadidos",
+  "MERCADONA",
+  18.0,
+  "https://images.openfoodfacts.org/images/products/840/200/102/4900/front_es.39.200.jpg",
+  "Bebidas"
+ ],
+ "8402001051500": [
+  "Clementine Juice",
+  "hacendado",
+  48.0,
+  "https://images.openfoodfacts.org/images/products/840/200/105/1500/front_es.6.200.jpg",
+  "Bebidas"
+ ],
+ "3560070275328": [
+  "100% zumo natural multifrutas",
+  "CMI (Carrefour Marchandises Internationales)",
+  48.0,
+  "https://images.openfoodfacts.org/images/products/356/007/027/5328/front_fr.96.200.jpg",
+  "Bebidas"
+ ],
+ "8402001051517": [
+  "Laranja",
+  "hacendado",
+  44.0,
+  "https://images.openfoodfacts.org/images/products/840/200/105/1517/front_pt.3.200.jpg",
+  "Bebidas"
+ ],
+ "8410261641423": [
+  "SIMON LIFE",
+  "J. GARCIA CARRION S.A.",
+  20.0,
+  "https://images.openfoodfacts.org/images/products/841/026/164/1423/front_es.13.200.jpg",
+  "Bebidas"
+ ],
+ "8410128891169": [
+  "Bi Frutas Tropical",
+  "CALIDAD PASCUAL S.A.",
+  21.0,
+  "https://images.openfoodfacts.org/images/products/841/012/889/1169/front_en.115.200.jpg",
+  "Bebidas"
+ ],
+ "3560070117345": [
+  "PIÑA",
+  "Carrefour",
+  46.0,
+  "https://images.openfoodfacts.org/images/products/356/007/011/7345/front_en.80.200.jpg",
+  "Bebidas"
+ ],
+ "3560070828708": [
+  "Manzana",
+  "Carrefour",
+  44.0,
+  "https://images.openfoodfacts.org/images/products/356/007/082/8708/front_fr.108.200.jpg",
+  "Bebidas"
+ ],
+ "3245412373039": [
+  "100% zumo natural de naranja sin pulpa",
+  "Carrefour",
+  38.0,
+  "https://images.openfoodfacts.org/images/products/324/541/237/3039/front_fr.134.200.jpg",
+  "Bebidas"
+ ],
+ "3560070797493": [
+  "100% zumo natural zumo de manzana",
+  "Carrefour",
+  41.0,
+  "https://images.openfoodfacts.org/images/products/356/007/079/7493/front_fr.125.200.jpg",
+  "Bebidas"
+ ],
+ "8480000394033": [
+  "Zumo de Manzana",
+  "MERCADONA",
+  44.0,
+  "https://images.openfoodfacts.org/images/products/848/000/039/4033/front_es.33.200.jpg",
+  "Bebidas"
+ ],
+ "3560070471232": [
+  "Multifrutas",
+  "carrefour",
+  44.0,
+  "https://images.openfoodfacts.org/images/products/356/007/047/1232/front_fr.75.200.jpg",
+  "Bebidas"
+ ],
+ "3560070797462": [
+  "100% ZUMO NATURAL Uva",
+  "Carrefour",
+  64.0,
+  "https://images.openfoodfacts.org/images/products/356/007/079/7462/front_fr.98.200.jpg",
+  "Bebidas"
+ ],
+ "3596710325016": [
+  "Riz Bio",
+  "Auchan Bio",
+  36.0,
+  "https://images.openfoodfacts.org/images/products/359/671/032/5016/front_fr.133.200.jpg",
+  "Bebidas"
+ ],
+ "8402001051630": [
+  "Smoothie De Fresa, Manzana Y Plátano",
+  "hacendado",
+  46.0,
+  "https://images.openfoodfacts.org/images/products/840/200/105/1630/front_pt.3.200.jpg",
+  "Bebidas"
+ ],
+ "8402001051487": [
+  "Zumo Sumo And Chia",
+  "hacendado",
+  54.0,
+  "https://images.openfoodfacts.org/images/products/840/200/105/1487/front_en.3.200.jpg",
+  "Bebidas"
+ ],
+ "8410261608105": [
+  "SPREMUTA D ARANCIA",
+  "J. GARCIA CARRION S.A.",
+  43.0,
+  "https://images.openfoodfacts.org/images/products/841/026/160/8105/front_es.51.200.jpg",
+  "Bebidas"
+ ],
+ "8410261608402": [
+  "Zumo naranja sin pulpa",
+  "J. GARCIA CARRION S.A.",
+  43.0,
+  "https://images.openfoodfacts.org/images/products/841/026/160/8402/front_es.42.200.jpg",
+  "Bebidas"
+ ],
+ "20659578": [
+  "Vital Magnesio Naranja, Uva y Mango",
+  "solevita",
+  48.0,
+  "https://images.openfoodfacts.org/images/products/20659578/front_es.32.200.jpg",
+  "Bebidas"
+ ],
+ "3560071418205": [
+  "ZUMO DE GRANADA 100% zumo natural",
+  "carrefour-bio",
+  48.0,
+  "https://images.openfoodfacts.org/images/products/356/007/141/8205/front_fr.32.200.jpg",
+  "Bebidas"
+ ],
+ "3560070820566": [
+  "100% zumo natural Uva",
+  "carrefour-bio",
+  66.0,
+  "https://images.openfoodfacts.org/images/products/356/007/082/0566/front_fr.85.200.jpg",
+  "Bebidas"
+ ],
+ "3560070167470": [
+  "100% zumo natural naranja sin pulpa",
+  "Carrefour",
+  39.0,
+  "https://images.openfoodfacts.org/images/products/356/007/016/7470/front_fr.125.200.jpg",
+  "Bebidas"
+ ],
+ "3560070215713": [
+  "100% zumo natural multifrutas",
+  "Carrefour",
+  48.0,
+  "https://images.openfoodfacts.org/images/products/356/007/021/5713/front_fr.168.200.jpg",
+  "Bebidas"
+ ],
+ "3560070823277": [
+  "100% zumo natural POMELO ROSA",
+  "carrefour-bio",
+  35.0,
+  "https://images.openfoodfacts.org/images/products/356/007/082/3277/front_fr.85.200.jpg",
+  "Bebidas"
+ ],
+ "8402001024931": [
+  "zumo",
+  "MERCADONA",
+  15.0,
+  "https://images.openfoodfacts.org/images/products/840/200/102/4931/front_es.39.200.jpg",
+  "Bebidas"
+ ],
+ "8410261650043": [
+  "Disfruta Don Simon Piña sin azúcares añadidos",
+  "Don Simón",
+  27.0,
+  "https://images.openfoodfacts.org/images/products/841/026/165/0043/front_es.62.200.jpg",
+  "Bebidas"
+ ],
+ "8480000399229": [
+  "Zumo de Manzana",
+  "MERCADONA",
+  53.0,
+  "https://images.openfoodfacts.org/images/products/848/000/039/9229/front_es.58.200.jpg",
+  "Bebidas"
+ ],
+ "3560070278831": [
+  "100% ZUMO NATURAL Pomelo",
+  "CMI (Carrefour Marchandises Internationales)",
+  37.0,
+  "https://images.openfoodfacts.org/images/products/356/007/027/8831/front_fr.75.200.jpg",
+  "Bebidas"
+ ],
+ "8402001014062": [
+  "Zumo naranja",
+  "MERCADONA",
+  44.0,
+  "https://images.openfoodfacts.org/images/products/840/200/101/4062/front_es.35.200.jpg",
+  "Bebidas"
+ ],
+ "8402001051548": [
+  "Jinger Apple Juice",
+  "Hacendo",
+  43.0,
+  "https://images.openfoodfacts.org/images/products/840/200/105/1548/front_es.5.200.jpg",
+  "Bebidas"
+ ],
+ "8480000396402": [
+  "Bebida de frutas rojas antioxidante",
+  "MERCADONA",
+  32.0,
+  null,
+  "Bebidas"
+ ],
+ "8402001047121": [
+  "Batido de frutas con puré de aguacate y zumo de espinacas HPP",
+  "hacendado",
+  64.8,
+  "https://images.openfoodfacts.org/images/products/840/200/104/7121/front_en.5.200.jpg",
+  "Bebidas"
+ ],
+ "8410707000227": [
+  "Disfruta TROPICAL Fruit's imp",
+  "Juver",
+  26.0,
+  "https://images.openfoodfacts.org/images/products/841/070/700/0227/front_fr.16.200.jpg",
+  "Bebidas"
+ ],
+ "8480000394040": [
+  "Zumo de manzana - Hacendado",
+  "MERCADONA",
+  44.0,
+  "https://images.openfoodfacts.org/images/products/848/000/039/4040/front_en.51.200.jpg",
+  "Bebidas"
+ ],
+ "8480000399465": [
+  "Zumo de piña Selección",
+  "MERCADONA",
+  43.0,
+  "https://images.openfoodfacts.org/images/products/848/000/039/9465/front_es.34.200.jpg",
+  "Bebidas"
+ ],
+ "3560070583348": [
+  "100% ZUMO NATURAL Clementina",
+  "CARREFOUR FRANCE",
+  46.0,
+  "https://images.openfoodfacts.org/images/products/356/007/058/3348/front_fr.73.200.jpg",
+  "Bebidas"
+ ],
+ "3560070823260": [
+  "100% zumo natural MANZANA MANGO",
+  "carrefour-bio",
+  46.0,
+  "https://images.openfoodfacts.org/images/products/356/007/082/3260/front_fr.129.200.jpg",
+  "Bebidas"
+ ],
+ "8402001021589": [
+  "Zumo melocotón",
+  "MERCADONA",
+  27.0,
+  "https://images.openfoodfacts.org/images/products/840/200/102/1589/front_en.6.200.jpg",
+  "Bebidas"
+ ],
+ "8410261640082": [
+  "Funciona Don Simon Tropical P-3x33CL",
+  "hacendado",
+  13.0,
+  "https://images.openfoodfacts.org/images/products/841/026/164/0082/front_fr.21.200.jpg",
+  "Bebidas"
+ ],
+ "8410261643007": [
+  "Naranja simon",
+  "Simon",
+  20.0,
+  "https://images.openfoodfacts.org/images/products/841/026/164/3007/front_es.46.200.jpg",
+  "Bebidas"
+ ],
+ "8480000390332": [
+  "Zumo natural pura naranja",
+  "MERCADONA",
+  44.0,
+  null,
+  "Bebidas"
+ ],
+ "8480000392800": [
+  "Néctar guayaba",
+  "MERCADONA",
+  48.0,
+  "https://images.openfoodfacts.org/images/products/848/000/039/2800/front_de.11.200.jpg",
+  "Bebidas"
+ ],
+ "3560070820603": [
+  "100% Zumo natural MULTIFRUTAS",
+  "carrefour-bio",
+  44.0,
+  "https://images.openfoodfacts.org/images/products/356/007/082/0603/front_fr.65.200.jpg",
+  "Bebidas"
+ ],
+ "8402001021596": [
+  "Zumo de melocotón",
+  "MERCADONA",
+  27.0,
+  "https://images.openfoodfacts.org/images/products/840/200/102/1596/front_es.9.200.jpg",
+  "Bebidas"
+ ],
+ "8402001022579": [
+  "Zumo de naranja sin azúcares añadidos",
+  "MERCADONA",
+  22.0,
+  "https://images.openfoodfacts.org/images/products/840/200/102/2579/front_es.13.200.jpg",
+  "Bebidas"
+ ],
+ "8480000396273": [
+  "Bebida de arándanos y frutas rojas",
+  "MERCADONA",
+  19.0,
+  "https://images.openfoodfacts.org/images/products/848/000/039/6273/front_es.34.200.jpg",
+  "Bebidas"
+ ],
+ "20068509": [
+  "Zumo de manzana bio organic - Solevita",
+  "",
+  47.0,
+  "https://images.openfoodfacts.org/images/products/20068509/front_ro.112.200.jpg",
+  "Bebidas"
+ ],
+ "3560070449088": [
+  "100% zumo natural multifrutas",
+  "Carrefour",
+  48.0,
+  "https://images.openfoodfacts.org/images/products/356/007/044/9088/front_fr.82.200.jpg",
+  "Bebidas"
+ ],
+ "3560071453879": [
+  "ZUMO DE PIÑA 100% zumo natural",
+  "carrefour-bio",
+  48.0,
+  "https://images.openfoodfacts.org/images/products/356/007/145/3879/front_fr.47.200.jpg",
+  "Bebidas"
+ ],
+ "3270190192794": [
+  "Naranja sin pulpa",
+  "Carrefour",
+  38.0,
+  "https://images.openfoodfacts.org/images/products/327/019/019/2794/front_fr.168.200.jpg",
+  "Bebidas"
+ ],
+ "3560070720712": [
+  "100% zumo natural manzana",
+  "Carrefour",
+  45.0,
+  "https://images.openfoodfacts.org/images/products/356/007/072/0712/front_fr.100.200.jpg",
+  "Bebidas"
+ ],
+ "8410261657417": [
+  "Orange Juice Drink",
+  "Don Simón",
+  20.0,
+  "https://images.openfoodfacts.org/images/products/841/026/165/7417/front_es.28.200.jpg",
+  "Bebidas"
+ ],
+ "8480000391094": [
+  "Bebida Bahamas",
+  "MERCADONA",
+  33.0,
+  "https://images.openfoodfacts.org/images/products/848/000/039/1094/front_es.31.200.jpg",
+  "Bebidas"
+ ],
+ "3560070823239": [
+  "100% ZUMO NATURAL Manzana",
+  "Carrefour",
+  45.0,
+  "https://images.openfoodfacts.org/images/products/356/007/082/3239/front_fr.63.200.jpg",
+  "Bebidas"
+ ],
+ "4056489478911": [
+  "Orange Prrmium",
+  "solevita",
+  41.0,
+  "https://images.openfoodfacts.org/images/products/405/648/947/8911/front_es.3.200.jpg",
+  "Bebidas"
+ ],
+ "8410261602615": [
+  "Zumo de piña manzana y uva",
+  "Don Simón",
+  47.0,
+  "https://images.openfoodfacts.org/images/products/841/026/160/2615/front_en.48.200.jpg",
+  "Bebidas"
+ ],
+ "8428020267746": [
+  "Limón exprimido",
+  "DERIVADOS CITRICOS S.A.",
+  12.8,
+  "https://images.openfoodfacts.org/images/products/842/802/026/7746/front_es.56.200.jpg",
+  "Bebidas"
+ ],
+ "3560070275236": [
+  "100% ZUMO NATURAL Piña",
+  "CMI (Carrefour Marchandises Internationales)",
+  48.0,
+  "https://images.openfoodfacts.org/images/products/356/007/027/5236/front_fr.67.200.jpg",
+  "Bebidas"
+ ],
+ "3560071418199": [
+  "100% zumo natural piña",
+  "Carrefour",
+  48.0,
+  "https://images.openfoodfacts.org/images/products/356/007/141/8199/front_fr.50.200.jpg",
+  "Bebidas"
+ ],
+ "8429359002831": [
+  "aguan mineral y zumo de frutas",
+  "San Benedetto",
+  13.0,
+  "https://images.openfoodfacts.org/images/products/842/935/900/2831/front_es.25.200.jpg",
+  "Bebidas"
+ ],
+ "8480000392244": [
+  "Zumo 5 frutas",
+  "MERCADONA",
+  32.0,
+  "https://images.openfoodfacts.org/images/products/848/000/039/2244/front_es.54.200.jpg",
+  "Bebidas"
+ ],
+ "3560070338337": [
+  "100% ZUMO NATURAL NARANJA Con pulpa",
+  "Carrefour",
+  38.0,
+  "https://images.openfoodfacts.org/images/products/356/007/033/8337/front_fr.85.200.jpg",
+  "Bebidas"
+ ],
+ "4000177155417": [
+  "Capri-Sun Naranja y Melocotón sur",
+  "Capri Sun GmbH",
+  38.0,
+  "https://images.openfoodfacts.org/images/products/400/017/715/5417/front_de.70.200.jpg",
+  "Bebidas"
+ ],
+ "8410707000258": [
+  "Juver Disfruta Pera Pina",
+  "Juver",
+  25.0,
+  "https://images.openfoodfacts.org/images/products/841/070/700/0258/front_fr.21.200.jpg",
+  "Bebidas"
+ ],
+ "3560070453306": [
+  "100% ZUMO NATURAL Zumo de uva",
+  "Carrefour",
+  66.0,
+  "https://images.openfoodfacts.org/images/products/356/007/045/3306/front_fr.61.200.jpg",
+  "Bebidas"
+ ],
+ "3560071252533": [
+  "100% zumo natural NARANJA sin pulpa",
+  "Carrefour",
+  43.0,
+  "https://images.openfoodfacts.org/images/products/356/007/125/2533/front_fr.51.200.jpg",
+  "Bebidas"
+ ],
+ "8402001034817": [
+  "Zumo Clementina",
+  "MERCADONA",
+  48.0,
+  "https://images.openfoodfacts.org/images/products/840/200/103/4817/front_es.21.200.jpg",
+  "Bebidas"
+ ],
+ "8410707000234": [
+  "Zumo de Manzana",
+  "Juver",
+  23.0,
+  "https://images.openfoodfacts.org/images/products/841/070/700/0234/front_fr.25.200.jpg",
+  "Bebidas"
+ ],
+ "3560070432325": [
+  "Zumo de naranja Sin pulpa 100% Fruta exprimida",
+  "Carrefour",
+  44.0,
+  "https://images.openfoodfacts.org/images/products/356/007/043/2325/front_fr.53.200.jpg",
+  "Bebidas"
+ ],
+ "3560071083717": [
+  "ZUMO MULTIFRUTAS 100% Zumo natural",
+  "carrefour-bio",
+  53.0,
+  "https://images.openfoodfacts.org/images/products/356/007/108/3717/front_fr.74.200.jpg",
+  "Bebidas"
+ ],
+ "8402001019272": [
+  "Mango Sin Azúcares Añadidos",
+  "MERCADONA",
+  30.0,
+  "https://images.openfoodfacts.org/images/products/840/200/101/9272/front_en.4.200.jpg",
+  "Bebidas"
+ ],
+ "20556341": [
+  "Citronnade",
+  "solevita",
+  45.0,
+  "https://images.openfoodfacts.org/images/products/20556341/front_fr.27.200.jpg",
+  "Bebidas"
+ ],
+ "5711953100345": [
+  "Skinny latte",
+  "Starbucks",
+  35.0,
+  "https://images.openfoodfacts.org/images/products/571/195/310/0345/front_de.69.200.jpg",
+  "Bebidas"
+ ],
+ "9004380014306": [
+  "Landessa Ice Coffee Capuccino",
+  "Landessa",
+  65.0,
+  "https://images.openfoodfacts.org/images/products/900/438/001/4306/front_es.28.200.jpg",
+  "Bebidas"
+ ],
+ "5411188138839": [
+  "Iced coffee caramel",
+  "alpro",
+  35.0,
+  null,
+  "Bebidas"
+ ],
+ "5711953148538": [
+  "Frappuccino  Vanilla",
+  "Starbucks",
+  63.0,
+  "https://images.openfoodfacts.org/images/products/571/195/314/8538/front_es.55.200.jpg",
+  "Bebidas"
+ ],
+ "8690558031377": [
+  "Obsesso 250 milim iced coffee mocha",
+  "OBSESSO",
+  46.0,
+  "https://images.openfoodfacts.org/images/products/869/055/803/1377/front_es.13.200.jpg",
+  "Bebidas"
+ ],
+ "6281020318335": [
+  "Iced coffee mocha",
+  "Luna",
+  1.0,
+  "https://images.openfoodfacts.org/images/products/628/102/031/8335/front_es.22.200.jpg",
+  "Bebidas"
+ ],
+ "20170158": [
+  "Café leche",
+  "Villa Gusto",
+  36.0,
+  "https://images.openfoodfacts.org/images/products/20170158/front_de.10.200.jpg",
+  "Bebidas"
+ ],
+ "4068134031662": [
+  "Latte Macchiato",
+  "laudatio-kaffeegenuss",
+  76.0,
+  "https://images.openfoodfacts.org/images/products/406/813/403/1662/front_de.6.200.jpg",
+  "Bebidas"
+ ],
+ "5449000325983": [
+  "Fue Tea de limón",
+  "COCA-COLA SERVICES SA/NV",
+  19.0,
+  "https://images.openfoodfacts.org/images/products/544/900/032/5983/front_es.50.200.jpg",
+  "Bebidas"
+ ],
+ "5449000236630": [
+  "Broskev a ibišek",
+  "FuzeTea",
+  19.0,
+  "https://images.openfoodfacts.org/images/products/544/900/023/6630/front_cs.58.200.jpg",
+  "Bebidas"
+ ],
+ "8402001051104": [
+  "Tea Rojo Zero",
+  "hacendado",
+  2.0,
+  "https://images.openfoodfacts.org/images/products/840/200/105/1104/front_en.3.200.jpg",
+  "Bebidas"
+ ],
+ "8402001049958": [
+  "Té En Polvo De Manzana",
+  "hacendado",
+  2.0,
+  "https://images.openfoodfacts.org/images/products/840/200/104/9958/front_es.4.200.jpg",
+  "Bebidas"
+ ],
+ "5449000329028": [
+  "FuzeTea Limón",
+  "COCA-COLA SERVICES SA/NV",
+  19.0,
+  "https://images.openfoodfacts.org/images/products/544/900/032/9028/front_es.8.200.jpg",
+  "Bebidas"
+ ],
+ "8480000113078": [
+  "Ice Tea Limón",
+  "MERCADONA",
+  2.2,
+  "https://images.openfoodfacts.org/images/products/848/000/011/3078/front_es.39.200.jpg",
+  "Bebidas"
+ ],
+ "5449000330024": [
+  "Fuzetea Maracuyá",
+  "COCA-COLA SERVICES SA/NV",
+  20.0,
+  "https://images.openfoodfacts.org/images/products/544/900/033/0024/front_es.25.200.jpg",
+  "Bebidas"
+ ],
+ "3245412438523": [
+  "Iced tea sabor melocotón",
+  "Carrefour",
+  1.0,
+  "https://images.openfoodfacts.org/images/products/324/541/243/8523/front_fr.90.200.jpg",
+  "Bebidas"
+ ],
+ "8411092731031": [
+  "Nestea Maracuya",
+  "CORPORACION ECONOMICA DAMM S.A.",
+  17.0,
+  "https://images.openfoodfacts.org/images/products/841/109/273/1031/front_es.34.200.jpg",
+  "Bebidas"
+ ],
+ "8402001034992": [
+  "Tea Verde Maracuyá Mango Zero",
+  "MERCADONA",
+  2.0,
+  "https://images.openfoodfacts.org/images/products/840/200/103/4992/front_es.37.200.jpg",
+  "Bebidas"
+ ],
+ "5201156030216": [
+  "Ice tea lemon",
+  "Lipton",
+  20.0,
+  "https://images.openfoodfacts.org/images/products/520/115/603/0216/front_es.3.200.jpg",
+  "Bebidas"
+ ],
+ "8411092701034": [
+  "Nestea Limón",
+  "CORPORACION ECONOMICA DAMM S.A.",
+  19.0,
+  null,
+  "Bebidas"
+ ],
+ "8411092731130": [
+  "NESTEA DE MARACUYÁ",
+  "NESTEA",
+  17.0,
+  "https://images.openfoodfacts.org/images/products/841/109/273/1130/front_es.4.200.jpg",
+  "Bebidas"
+ ],
+ "3560071497095": [
+  "Té verde infusionado Sabor MENTA",
+  "Carrefour",
+  17.0,
+  "https://images.openfoodfacts.org/images/products/356/007/149/7095/front_fr.20.200.jpg",
+  "Bebidas"
+ ],
+ "8411092701133": [
+  "Nestea",
+  "nestle",
+  19.0909090909091,
+  null,
+  "Bebidas"
+ ],
+ "8411092750643": [
+  "Té Verde Frutos Rojos",
+  "Nestea",
+  19.0,
+  null,
+  "Bebidas"
+ ],
+ "5449000329943": [
+  "Tea",
+  "COCA-COLA SERVICES SA/NV",
+  1.0,
+  "https://images.openfoodfacts.org/images/products/544/900/032/9943/front_ro.8.200.jpg",
+  "Bebidas"
+ ],
+ "5449000326003": [
+  "fuze tee limón",
+  "COCA-COLA SERVICES SA/NV",
+  19.0,
+  "https://images.openfoodfacts.org/images/products/544/900/032/6003/front_en.5.200.jpg",
+  "Bebidas"
+ ],
+ "8402001001918": [
+  "Ice Tea Mango Zero",
+  "MERCADONA",
+  1.5,
+  "https://images.openfoodfacts.org/images/products/840/200/100/1918/front_es.8.200.jpg",
+  "Bebidas"
+ ],
+ "8402001014338": [
+  "Tea Verde",
+  "MERCADONA",
+  20.0,
+  "https://images.openfoodfacts.org/images/products/840/200/101/4338/front_es.3.200.jpg",
+  "Bebidas"
+ ],
+ "8480000679383": [
+  "Té sabor limón",
+  "MERCADONA",
+  19.0,
+  "https://images.openfoodfacts.org/images/products/848/000/067/9383/front_es.3.200.jpg",
+  "Bebidas"
+ ],
+ "8410494303570": [
+  "Lipton Mango y maracuyá ice tea",
+  "CIA. DE BEBIDAS PEPSICO S.L.",
+  19.3939393939394,
+  null,
+  "Bebidas"
+ ],
+ "8411092700242": [
+  "Iced Te Limón",
+  "nestea",
+  19.0,
+  "https://images.openfoodfacts.org/images/products/841/109/270/0242/front_es.5.200.jpg",
+  "Bebidas"
+ ],
+ "8480000110978": [
+  "Té sabor mango piña",
+  "Mercadona",
+  20.0,
+  "https://images.openfoodfacts.org/images/products/848/000/011/0978/front_es.23.200.jpg",
+  "Bebidas"
+ ],
+ "8410409013396": [
+  "Ice tea limón zero",
+  "Lipton",
+  1.0,
+  null,
+  "Bebidas"
+ ],
+ "0012000019258": [
+  "Green tea citrus",
+  "Lipton",
+  20.0,
+  "https://images.openfoodfacts.org/images/products/001/200/001/9258/front_en.64.200.jpg",
+  "Bebidas"
+ ],
+ "8410261720920": [
+  "Té frío sabor limón",
+  "Don Simón",
+  0.0,
+  "https://images.openfoodfacts.org/images/products/841/026/172/0920/front_es.9.200.jpg",
+  "Bebidas"
+ ],
+ "3560071497125": [
+  "Té negro infusionado Sabor Melocotón",
+  "CARREFOUR FRANCE",
+  18.0,
+  "https://images.openfoodfacts.org/images/products/356/007/149/7125/front_fr.4.200.jpg",
+  "Bebidas"
+ ],
+ "8001160003520": [
+  "Pesca ice tea",
+  "Lipton",
+  13.0,
+  "https://images.openfoodfacts.org/images/products/800/116/000/3520/front_it.22.200.jpg",
+  "Bebidas"
+ ],
+ "8480000679406": [
+  "Ice tea limón",
+  "hacendado",
+  20.0,
+  "https://images.openfoodfacts.org/images/products/848/000/067/9406/front_es.4.200.jpg",
+  "Bebidas"
+ ],
+ "8410409013389": [
+  "Lipton Melocoton Zero",
+  "Lipton",
+  1.0,
+  "https://images.openfoodfacts.org/images/products/841/040/901/3389/front_fr.28.200.jpg",
+  "Bebidas"
+ ],
+ "8480000804785": [
+  "Ice Tea Melocotón",
+  "hacendado",
+  21.0,
+  "https://images.openfoodfacts.org/images/products/848/000/080/4785/front_es.3.200.jpg",
+  "Bebidas"
+ ],
+ "5449000012913": [
+  "Nestea Limón",
+  "COCA-COLA SERVICES SA/NV",
+  19.0,
+  "https://images.openfoodfacts.org/images/products/544/900/001/2913/front_es.74.200.jpg",
+  "Bebidas"
+ ],
+ "5449000088550": [
+  "Nestea sin azúcar",
+  "Coca-Cola",
+  1.0,
+  "https://images.openfoodfacts.org/images/products/544/900/008/8550/front_es.38.200.jpg",
+  "Bebidas"
+ ],
+ "5449000187215": [
+  "Nestea con Té verde al maracuyá",
+  "Coca-Cola",
+  20.0,
+  "https://images.openfoodfacts.org/images/products/544/900/018/7215/front_es.27.200.jpg",
+  "Bebidas"
+ ],
+ "3560070821884": [
+  "Iced tea sabor melocotón",
+  "Carrefour",
+  23.0,
+  "https://images.openfoodfacts.org/images/products/356/007/082/1884/front_fr.56.200.jpg",
+  "Bebidas"
+ ],
+ "5449000017376": [
+  "Nestea limón",
+  "COCA-COLA SERVICES SA/NV",
+  19.0,
+  "https://images.openfoodfacts.org/images/products/544/900/001/7376/front_es.69.200.jpg",
+  "Bebidas"
+ ],
+ "5449000020864": [
+  "Refresco de té negro con limón sin azúcar sin calorías",
+  "Coca-Cola",
+  1.0,
+  "https://images.openfoodfacts.org/images/products/544/900/002/0864/front_es.39.200.jpg",
+  "Bebidas"
+ ],
+ "3560070535941": [
+  "Iced tea sabor melocotón",
+  "Carrefour",
+  23.0,
+  "https://images.openfoodfacts.org/images/products/356/007/053/5941/front_fr.66.200.jpg",
+  "Bebidas"
+ ],
+ "5449000187246": [
+  "Nestea maracuya 33cl",
+  "Coca-Cola",
+  20.0,
+  "https://images.openfoodfacts.org/images/products/544/900/018/7246/front_es.46.200.jpg",
+  "Bebidas"
+ ],
+ "90494741": [
+  "Nestea Limón",
+  "Nestea",
+  19.0,
+  "https://images.openfoodfacts.org/images/products/90494741/front_en.99.200.jpg",
+  "Bebidas"
+ ],
+ "4056489256557": [
+  "Té sabor limón",
+  "freeway",
+  18.0,
+  "https://images.openfoodfacts.org/images/products/405/648/925/6557/front_es.3.200.jpg",
+  "Bebidas"
+ ],
+ "5449000103185": [
+  "Té negro frío. Mango-piña",
+  "nestea",
+  19.0,
+  "https://images.openfoodfacts.org/images/products/544/900/010/3185/front_es.16.200.jpg",
+  "Bebidas"
+ ],
+ "8480000278050": [
+  "Té limón 0",
+  "hacendado",
+  1.0,
+  "https://images.openfoodfacts.org/images/products/848/000/027/8050/front_es.62.200.jpg",
+  "Bebidas"
+ ],
+ "8480000281548": [
+  "Té sabor mango cero",
+  "hacendado",
+  1.0,
+  "https://images.openfoodfacts.org/images/products/848/000/028/1548/front_es.35.200.jpg",
+  "Bebidas"
+ ],
+ "8480000278326": [
+  "Té verde",
+  "hacendado",
+  19.0,
+  "https://images.openfoodfacts.org/images/products/848/000/027/8326/front_es.46.200.jpg",
+  "Bebidas"
+ ],
+ "4056489256540": [
+  "Té sabor melocotón",
+  "Freeway",
+  18.0,
+  "https://images.openfoodfacts.org/images/products/405/648/925/6540/front_es.7.200.jpg",
+  "Bebidas"
+ ],
+ "8480000278272": [
+  "Té sabor limón",
+  "hacendado",
+  22.2,
+  "https://images.openfoodfacts.org/images/products/848/000/027/8272/front_es.29.200.jpg",
+  "Bebidas"
+ ],
+ "8410409011040": [
+  "Refresco de té verde sabor a menta lima bajo calorías",
+  "lipton",
+  10.0,
+  "https://images.openfoodfacts.org/images/products/841/040/901/1040/front_fr.24.200.jpg",
+  "Bebidas"
+ ],
+ "3560071170820": [
+  "Té verde infusionado sabor limón menta",
+  "Carrefour",
+  18.0,
+  "https://images.openfoodfacts.org/images/products/356/007/117/0820/front_fr.36.200.jpg",
+  "Bebidas"
+ ],
+ "8414807541116": [
+  "ICE TEA",
+  "Consum",
+  1.0,
+  "https://images.openfoodfacts.org/images/products/841/480/754/1116/front_es.10.200.jpg",
+  "Bebidas"
+ ],
+ "3168930158394": [
+  "Pure Leaf Thé infusé glacé bio saveur citron doux",
+  "Pure leaf",
+  19.0,
+  "https://images.openfoodfacts.org/images/products/316/893/015/8394/front_fr.34.200.jpg",
+  "Bebidas"
+ ],
+ "8480000280886": [
+  "Té melocotón cero",
+  "hacendado",
+  1.0,
+  "https://images.openfoodfacts.org/images/products/848/000/028/0886/front_es.27.200.jpg",
+  "Bebidas"
+ ],
+ "8480000156945": [
+  "Tea verde",
+  "hacendado",
+  8.6,
+  "https://images.openfoodfacts.org/images/products/848/000/015/6945/front_es.8.200.jpg",
+  "Bebidas"
+ ],
+ "20195281": [
+  "Té Sabor Melocotón",
+  "freeway",
+  19.0,
+  "https://images.openfoodfacts.org/images/products/20195281/front_es.14.200.jpg",
+  "Bebidas"
+ ],
+ "8480017505729": [
+  "Ice Tea Zero",
+  "Dia",
+  1.0,
+  "https://images.openfoodfacts.org/images/products/848/001/750/5729/front_es.26.200.jpg",
+  "Bebidas"
+ ],
+ "3560071158583": [
+  "Té blanco infusionado sabor grosella negra y arándano",
+  "Carrefour",
+  16.0,
+  "https://images.openfoodfacts.org/images/products/356/007/115/8583/front_fr.34.200.jpg",
+  "Bebidas"
+ ],
+ "8414807541451": [
+  "Ice tea",
+  "Consum",
+  17.0,
+  "https://images.openfoodfacts.org/images/products/841/480/754/1451/front_es.3.200.jpg",
+  "Bebidas"
+ ],
+ "8480000278661": [
+  "Te sabor limón cero",
+  "hacendado",
+  1.0,
+  "https://images.openfoodfacts.org/images/products/848/000/027/8661/front_es.41.200.jpg",
+  "Bebidas"
+ ],
+ "8480017505699": [
+  "Ice tea",
+  "dia",
+  20.0,
+  "https://images.openfoodfacts.org/images/products/848/001/750/5699/front_fr.47.200.jpg",
+  "Bebidas"
+ ],
+ "8429359711405": [
+  "Limón Zero",
+  "San Benedetto",
+  1.0,
+  "https://images.openfoodfacts.org/images/products/842/935/971/1405/front_es.23.200.jpg",
+  "Bebidas"
+ ],
+ "8711200454792": [
+  "Thé infusé glacé bio saveur menthe du Maroc",
+  "Pure leaf",
+  18.0,
+  "https://images.openfoodfacts.org/images/products/871/120/045/4792/front_fr.23.200.jpg",
+  "Bebidas"
+ ],
+ "8411472416961": [
+  "Té verde japonés",
+  "Kyoko",
+  0.0,
+  "https://images.openfoodfacts.org/images/products/841/147/241/6961/front_es.14.200.jpg",
+  "Bebidas"
+ ],
+ "8722700006152": [
+  "Lipton Zero Azúcar Limon",
+  "Lipton",
+  1.0,
+  "https://images.openfoodfacts.org/images/products/872/270/000/6152/front_es.35.200.jpg",
+  "Bebidas"
+ ],
+ "5449000099464": [
+  "Nestea Te Verde Manzana",
+  "nestea",
+  20.0,
+  "https://images.openfoodfacts.org/images/products/544/900/009/9464/front_fr.28.200.jpg",
+  "Bebidas"
+ ],
+ "8429359712013": [
+  "Té Verde con Áloe Vera",
+  "san-benedetto",
+  19.0,
+  "https://images.openfoodfacts.org/images/products/842/935/971/2013/front_fr.4.200.jpg",
+  "Bebidas"
+ ],
+ "20195328": [
+  "Te sabor limón",
+  "freeway",
+  19.0,
+  "https://images.openfoodfacts.org/images/products/20195328/front_es.17.200.jpg",
+  "Bebidas"
+ ],
+ "8431876112207": [
+  "ICED TEA Sabor limón",
+  "Carrefour",
+  21.0,
+  "https://images.openfoodfacts.org/images/products/843/187/611/2207/front_fr.21.200.jpg",
+  "Bebidas"
+ ],
+ "8480000278708": [
+  "Té verde",
+  "hacendado",
+  23.6,
+  "https://images.openfoodfacts.org/images/products/848/000/027/8708/front_es.45.200.jpg",
+  "Bebidas"
+ ],
+ "8480000284235": [
+  "Té sabor melocotón cero",
+  "hacendado",
+  1.0,
+  "https://images.openfoodfacts.org/images/products/848/000/028/4235/front_es.19.200.jpg",
+  "Bebidas"
+ ],
+ "20945770": [
+  "Té zero sabor limón",
+  "freeway",
+  2.0,
+  "https://images.openfoodfacts.org/images/products/20945770/front_fr.4.200.jpg",
+  "Bebidas"
+ ],
+ "54011632": [
+  "Thé glacé pêche et romarin",
+  "Honest",
+  18.0,
+  "https://images.openfoodfacts.org/images/products/54011632/front_fr.4.200.jpg",
+  "Bebidas"
+ ],
+ "7501000911974": [
+  "Té Verde en Polvo Nestea sabor limón",
+  "nestea",
+  4.48,
+  "https://images.openfoodfacts.org/images/products/750/100/091/1974/front_es.20.200.jpg",
+  "Bebidas"
+ ],
+ "8413800002150": [
+  "Lipton Ice Tea -peach - Melecotón",
+  "Lipton",
+  19.0,
+  "https://images.openfoodfacts.org/images/products/841/380/000/2150/front_fr.8.200.jpg",
+  "Bebidas"
+ ],
+ "8410409013341": [
+  "Refresco de té verde matcha sabor lima yuzu",
+  "Lipton",
+  15.0,
+  "https://images.openfoodfacts.org/images/products/841/040/901/3341/front_es.17.200.jpg",
+  "Bebidas"
+ ],
+ "3560071533991": [
+  "Iced tea sabor lima - limón",
+  "Carrefour",
+  9.0,
+  "https://images.openfoodfacts.org/images/products/356/007/153/3991/front_fr.63.200.jpg",
+  "Bebidas"
+ ],
+ "8411092753132": [
+  "Nestea Frutos Rojos",
+  "Nestea",
+  19.0,
+  "https://images.openfoodfacts.org/images/products/841/109/275/3132/front_es.3.200.jpg",
+  "Bebidas"
+ ],
+ "8480017505705": [
+  "Ice tea zero melocotón",
+  "Dia",
+  2.0,
+  "https://images.openfoodfacts.org/images/products/848/001/750/5705/front_es.4.200.jpg",
+  "Bebidas"
+ ],
+ "5449000254078": [
+  "Nestea té negro al limón",
+  "Nestea",
+  19.0,
+  "https://images.openfoodfacts.org/images/products/544/900/025/4078/front_es.24.200.jpg",
+  "Bebidas"
+ ],
+ "4056489871019": [
+  "Ice tea Zero",
+  "Freeway",
+  2.0,
+  "https://images.openfoodfacts.org/images/products/405/648/987/1019/front_en.5.200.jpg",
+  "Bebidas"
+ ],
+ "3560071532529": [
+  "Iced tea sabor Melocotón",
+  "Carrefour",
+  9.0,
+  "https://images.openfoodfacts.org/images/products/356/007/153/2529/front_fr.3.200.jpg",
+  "Bebidas"
+ ],
+ "3560071509330": [
+  "Iced tea sabor mango zero*",
+  "Carrefour",
+  0.0,
+  null,
+  "Bebidas"
+ ],
+ "7501055358861": [
+  "Fuze tea negro limon",
+  "Fuzetea",
+  24.0,
+  "https://images.openfoodfacts.org/images/products/750/105/535/8861/front_es.3.200.jpg",
+  "Bebidas"
+ ],
+ "90382260": [
+  "mangue et ananas",
+  "Nestea",
+  32.0,
+  "https://images.openfoodfacts.org/images/products/90382260/front_pt.14.200.jpg",
+  "Bebidas"
+ ],
+ "3560071534028": [
+  "Iced tea sabor frambuesa",
+  "Carrefour",
+  8.0,
+  "https://images.openfoodfacts.org/images/products/356/007/153/4028/front_fr.60.200.jpg",
+  "Bebidas"
+ ],
+ "8402001001932": [
+  "Ice tea zero manga",
+  "hacendado",
+  1.5,
+  "https://images.openfoodfacts.org/images/products/840/200/100/1932/front_en.3.200.jpg",
+  "Bebidas"
+ ],
+ "8480024830531": [
+  "Té limón",
+  "Alteza",
+  22.0,
+  "https://images.openfoodfacts.org/images/products/848/002/483/0531/front_es.22.200.jpg",
+  "Bebidas"
+ ],
+ "24059404": [
+  "Tea light limón",
+  "quelly",
+  1.0,
+  "https://images.openfoodfacts.org/images/products/24059404/front_fr.3.200.jpg",
+  "Bebidas"
+ ],
+ "3560071226596": [
+  "Iced tea sabor LIMÓN ZERO*",
+  "Carrefour",
+  1.0,
+  null,
+  "Bebidas"
+ ],
+ "3560071509248": [
+  "ICED TEA Sabor limón ZERO*",
+  "Carrefour",
+  1.0,
+  "https://images.openfoodfacts.org/images/products/356/007/150/9248/front_fr.4.200.jpg",
+  "Bebidas"
+ ],
+ "3560071509279": [
+  "ICED TEA Sabor melocotón ZERO*",
+  "Carrefour",
+  0.0,
+  "https://images.openfoodfacts.org/images/products/356/007/150/9279/front_fr.5.200.jpg",
+  "Bebidas"
+ ],
+ "3770027194545": [
+  "Ultra ice tea peach flavor",
+  "Ultra ice tea",
+  23.0,
+  "https://images.openfoodfacts.org/images/products/377/002/719/4545/front_es.23.200.jpg",
+  "Bebidas"
+ ],
+ "5449000272201": [
+  "Origins té verde de China con menta",
+  "nestea",
+  20.0,
+  "https://images.openfoodfacts.org/images/products/544/900/027/2201/front_es.15.200.jpg",
+  "Bebidas"
+ ],
+ "3596710385256": [
+  "Boisson au soja bio",
+  "auchan",
+  51.0,
+  "https://images.openfoodfacts.org/images/products/359/671/038/5256/front_fr.34.200.jpg",
+  "Bebidas"
+ ],
+ "8431876247237": [
+  "Bebida almendras",
+  "carrefour",
+  30.0,
+  "https://images.openfoodfacts.org/images/products/843/187/624/7237/front_fr.15.200.jpg",
+  "Bebidas"
+ ],
+ "8431876247206": [
+  "Bebida soja calcio",
+  "carrefour",
+  50.0,
+  "https://images.openfoodfacts.org/images/products/843/187/624/7206/front_fr.8.200.jpg",
+  "Bebidas"
+ ],
+ "8431876244540": [
+  "Horchata de chufa UHT",
+  "carrefour",
+  75.0,
+  "https://images.openfoodfacts.org/images/products/843/187/624/4540/front_fr.4.200.jpg",
+  "Bebidas"
+ ],
+ "5449000214799": [
+  "Coca-Cola Zero",
+  "coca-cola",
+  1.0,
+  "https://images.openfoodfacts.org/images/products/544/900/021/4799/front_fr.373.200.jpg",
+  "Bebidas"
+ ],
+ "5449000214911": [
+  "Coca-Cola",
+  "Coca-Cola",
+  42.0,
+  "https://images.openfoodfacts.org/images/products/544/900/021/4911/front_fr.335.200.jpg",
+  "Bebidas"
+ ],
+ "5449000000996": [
+  "Coca-Cola Original",
+  "COCA-COLA SERVICES SA/NV",
+  44.0,
+  null,
+  "Bebidas"
+ ],
+ "5449000054227": [
+  "Coca-Cola Original Taste",
+  "Coca-Cola",
+  42.0,
+  "https://images.openfoodfacts.org/images/products/544/900/005/4227/front_en.563.200.jpg",
+  "Bebidas"
+ ],
+ "5449000131836": [
+  "Zero Azúcar",
+  "COCA-COLA SERVICES SA/NV",
+  0.2,
+  "https://images.openfoodfacts.org/images/products/544/900/013/1836/front_en.673.200.jpg",
+  "Bebidas"
+ ],
+ "5449000133328": [
+  "Coca-Cola zero sugar",
+  "COCA-COLA SERVICES SA/NV",
+  0.3,
+  "https://images.openfoodfacts.org/images/products/544/900/013/3328/front_fr.318.200.jpg",
+  "Bebidas"
+ ],
+ "5449000131805": [
+  "Coca Cola Zero",
+  "Coca Cola",
+  0.0,
+  "https://images.openfoodfacts.org/images/products/544/900/013/1805/front_en.810.200.jpg",
+  "Bebidas"
+ ],
+ "5449000267412": [
+  "Coca-Cola",
+  "coca-cola",
+  42.0,
+  "https://images.openfoodfacts.org/images/products/544/900/026/7412/front_fr.135.200.jpg",
+  "Bebidas"
+ ],
+ "5449000131843": [
+  "Coca-Cola Zero azúcar",
+  "COCA-COLA SERVICES SA/NV",
+  0.2,
+  "https://images.openfoodfacts.org/images/products/544/900/013/1843/front_de.274.200.jpg",
+  "Bebidas"
+ ],
+ "5449000223555": [
+  "Coca-Cola zero cafeína",
+  "Coca-Cola Company",
+  0.12,
+  "https://images.openfoodfacts.org/images/products/544/900/022/3555/front_fr.131.200.jpg",
+  "Bebidas"
+ ],
+ "8410261657424": [
+  "Limonada natural",
+  "J. GARCIA CARRION S.A.",
+  23.0,
+  "https://images.openfoodfacts.org/images/products/841/026/165/7424/front_es.168.200.jpg",
+  "Bebidas"
+ ],
+ "5449000009067": [
+  "Coca-Cola Sabor Original",
+  "COCA-COLA SERVICES SA/NV",
+  42.0,
+  "https://images.openfoodfacts.org/images/products/544/900/000/9067/front_fr.187.200.jpg",
+  "Bebidas"
+ ],
+ "90162800": [
+  "Red Bull Sugarfree",
+  "Red Bull",
+  3.0,
+  "https://images.openfoodfacts.org/images/products/90162800/front_de.268.200.jpg",
+  "Bebidas"
+ ],
+ "5449000011527": [
+  "Fanta naranja",
+  "COCA-COLA SERVICES SA/NV",
+  19.0,
+  "https://images.openfoodfacts.org/images/products/544/900/001/1527/front_en.376.200.jpg",
+  "Bebidas"
+ ],
+ "5449000201935": [
+  "Coca-Cola Zero Zero",
+  "Coca-Cola",
+  0.3,
+  "https://images.openfoodfacts.org/images/products/544/900/020/1935/front_es.58.200.jpg",
+  "Bebidas"
+ ],
+ "5449000004840": [
+  "Fanta Naranja",
+  "COCA-COLA SERVICES SA/NV",
+  44.0,
+  "https://images.openfoodfacts.org/images/products/544/900/000/4840/front_es.199.200.jpg",
+  "Bebidas"
+ ],
+ "04963406": [
+  "Coke Original Taste",
+  "Coke",
+  39.4366197183099,
+  "https://images.openfoodfacts.org/images/products/04963406/front_en.185.200.jpg",
+  "Bebidas"
+ ],
+ "5449000169327": [
+  "Coca-Cola Zero Zero",
+  "COCA-COLA SERVICES SA/NV",
+  0.2,
+  "https://images.openfoodfacts.org/images/products/544/900/016/9327/front_es.73.200.jpg",
+  "Bebidas"
+ ],
+ "5449000028921": [
+  "Refresco Coca-Cola",
+  "COCA-COLA SERVICES SA/NV",
+  42.0,
+  "https://images.openfoodfacts.org/images/products/544/900/002/8921/front_en.130.200.jpg",
+  "Bebidas"
+ ],
+ "5449000133724": [
+  "Coca-Cola Zero",
+  "COCA-COLA SERVICES SA/NV",
+  0.3,
+  "https://images.openfoodfacts.org/images/products/544/900/013/3724/front_es.108.200.jpg",
+  "Bebidas"
+ ],
+ "90357985": [
+  "coca cola zero",
+  "Coca-Cola",
+  0.2,
+  "https://images.openfoodfacts.org/images/products/90357985/front_en.26.200.jpg",
+  "Bebidas"
+ ],
+ "8445291045941": [
+  "MAISON PERRIER CHIC Boisson Gazeuse Sans Alcool Lemonjito 25cl",
+  "maison-perrier",
+  8.0,
+  "https://images.openfoodfacts.org/images/products/844/529/104/5941/front_fr.40.200.jpg",
+  "Bebidas"
+ ],
+ "5740700988349": [
+  "Coca-Cola Original Taste",
+  "Carlsberg Danmark A/S",
+  42.0,
+  "https://images.openfoodfacts.org/images/products/574/070/098/8349/front_en.72.200.jpg",
+  "Bebidas"
+ ],
+ "5449000133847": [
+  "Aquarius Naranja",
+  "COCA-COLA SERVICES SA/NV",
+  19.0,
+  "https://images.openfoodfacts.org/images/products/544/900/013/3847/front_es.162.200.jpg",
+  "Bebidas"
+ ],
+ "5000112545326": [
+  "Coca-Cola",
+  "Coca-Cola Europacific Partners Services Bulgaria EOOD",
+  42.0,
+  "https://images.openfoodfacts.org/images/products/500/011/254/5326/front_en.67.200.jpg",
+  "Bebidas"
+ ],
+ "5449000120960": [
+  "Fanta zero azúcares",
+  "COCA-COLA SERVICES SA/NV",
+  3.0,
+  "https://images.openfoodfacts.org/images/products/544/900/012/0960/front_en.72.200.jpg",
+  "Bebidas"
+ ],
+ "5449000177650": [
+  "Coca-Cola Zero",
+  "Coca-Cola",
+  1.0,
+  "https://images.openfoodfacts.org/images/products/544/900/017/7650/front_fr.5.200.jpg",
+  "Bebidas"
+ ],
+ "5449000000453": [
+  "Coca Cola",
+  "coca-cola",
+  42.0,
+  "https://images.openfoodfacts.org/images/products/544/900/000/0453/front_it.79.200.jpg",
+  "Bebidas"
+ ],
+ "5449000000729": [
+  "sprite slim 25cl",
+  "Sprite",
+  47.0,
+  "https://images.openfoodfacts.org/images/products/544/900/000/0729/front_fr.29.200.jpg",
+  "Bebidas"
+ ],
+ "5000112554359": [
+  "Coca-Cola zéro",
+  "Coca-Cola",
+  0.3,
+  "https://images.openfoodfacts.org/images/products/500/011/255/4359/front_fr.44.200.jpg",
+  "Bebidas"
+ ],
+ "5449000273352": [
+  "Schweppes мандарина",
+  "Schweppes",
+  44.0,
+  null,
+  "Bebidas"
+ ],
+ "54492493": [
+  "Fanta lemon 500ml",
+  "fanta",
+  19.2,
+  "https://images.openfoodfacts.org/images/products/54492493/front_en.136.200.jpg",
+  "Bebidas"
+ ],
+ "5601045300022": [
+  "Guaraná",
+  "Guaraná Antarctica",
+  30.0,
+  "https://images.openfoodfacts.org/images/products/560/104/530/0022/front_fr.72.200.jpg",
+  "Bebidas"
+ ],
+ "5740700982965": [
+  "Coca-Cola Zero",
+  "Carlsberg Danmark A/S",
+  0.2,
+  "https://images.openfoodfacts.org/images/products/574/070/098/2965/front_de.60.200.jpg",
+  "Bebidas"
+ ],
+ "5449000006004": [
+  "Fanta Limón",
+  "COCA-COLA SERVICES SA/NV",
+  19.0,
+  "https://images.openfoodfacts.org/images/products/544/900/000/6004/front_en.181.200.jpg",
+  "Bebidas"
+ ],
+ "5449000177551": [
+  "Coca-Cola Zero Zero",
+  "COCA-COLA SERVICES SA/NV",
+  0.2,
+  "https://images.openfoodfacts.org/images/products/544/900/017/7551/front_es.74.200.jpg",
+  "Bebidas"
+ ],
+ "3245411441920": [
+  "Limonade zero*",
+  "carrefour",
+  0.0,
+  "https://images.openfoodfacts.org/images/products/324/541/144/1920/front_fr.47.200.jpg",
+  "Bebidas"
+ ],
+ "3560070559084": [
+  "Limonada",
+  "carrefour",
+  20.0,
+  "https://images.openfoodfacts.org/images/products/356/007/055/9084/front_fr.146.200.jpg",
+  "Bebidas"
+ ],
+ "5449000036926": [
+  "Boissons gazeuse gout ananas",
+  "hawai",
+  48.0,
+  "https://images.openfoodfacts.org/images/products/544/900/003/6926/front_es.10.200.jpg",
+  "Bebidas"
+ ],
+ "8414100317357": [
+  "Tónica Original",
+  "Schweppes",
+  36.0606060606061,
+  "https://images.openfoodfacts.org/images/products/841/410/031/7357/front_es.56.200.jpg",
+  "Bebidas"
+ ],
+ "8414100304753": [
+  "Tónica Zero",
+  "SCHWEPPES S.A.",
+  2.0,
+  "https://images.openfoodfacts.org/images/products/841/410/030/4753/front_es.25.200.jpg",
+  "Bebidas"
+ ],
+ "3560070791118": [
+  "Gaseosa",
+  "carrefour-bio",
+  30.0,
+  "https://images.openfoodfacts.org/images/products/356/007/079/1118/front_fr.43.200.jpg",
+  "Bebidas"
+ ],
+ "5449000050205": [
+  "Coca-Cola Light",
+  "COCA-COLA SERVICES SA/NV",
+  0.2,
+  "https://images.openfoodfacts.org/images/products/544/900/005/0205/front_nl.137.200.jpg",
+  "Bebidas"
+ ],
+ "5449000120984": [
+  "Fanta naranja zero azúcares",
+  "fanta",
+  2.8,
+  "https://images.openfoodfacts.org/images/products/544/900/012/0984/front_en.20.200.jpg",
+  "Bebidas"
+ ],
+ "5449000205520": [
+  "Sprite",
+  "COCA-COLA SERVICES SA/NV",
+  19.0,
+  "https://images.openfoodfacts.org/images/products/544/900/020/5520/front_es.84.200.jpg",
+  "Bebidas"
+ ],
+ "5740700987984": [
+  "Fanta - Straberry & Kiwi",
+  "fanta",
+  42.0,
+  "https://images.openfoodfacts.org/images/products/574/070/098/7984/front_nl.31.200.jpg",
+  "Bebidas"
+ ],
+ "8410494300074": [
+  "Seven-up",
+  "CIA. DE BEBIDAS PEPSICO S.L.",
+  19.0,
+  "https://images.openfoodfacts.org/images/products/841/049/430/0074/front_es.27.200.jpg",
+  "Bebidas"
+ ],
+ "0049000014273": [
+  "Fanta Pineapple",
+  "fanta",
+  50.7042253521127,
+  "https://images.openfoodfacts.org/images/products/004/900/001/4273/front_fr.44.200.jpg",
+  "Bebidas"
+ ],
+ "3560070345724": [
+  "Cola zero*",
+  "carrefour",
+  0.0,
+  "https://images.openfoodfacts.org/images/products/356/007/034/5724/front_fr.34.200.jpg",
+  "Bebidas"
+ ],
+ "5449000330086": [
+  "Limón",
+  "COCA-COLA SERVICES SA/NV",
+  1.0,
+  "https://images.openfoodfacts.org/images/products/544/900/033/0086/front_es.12.200.jpg",
+  "Bebidas"
+ ],
+ "54490246": [
+  "Sabor Original",
+  "Coca-Cola",
+  42.0,
+  "https://images.openfoodfacts.org/images/products/54490246/front_pt.4.200.jpg",
+  "Bebidas"
+ ],
+ "5000112626469": [
+  "Coca-Cola Zero Azúcar",
+  "Coca-Cola",
+  0.2,
+  null,
+  "Bebidas"
+ ],
+ "8410283008006": [
+  "la casera original",
+  "SCHWEPPES S.A.",
+  0.3,
+  "https://images.openfoodfacts.org/images/products/841/028/300/8006/front_es.48.200.jpg",
+  "Bebidas"
+ ],
+ "8410494300043": [
+  "Pepsi Max zeri",
+  "CIA. DE BEBIDAS PEPSICO S.L.",
+  1.0,
+  "https://images.openfoodfacts.org/images/products/841/049/430/0043/front_es.3.200.jpg",
+  "Bebidas"
+ ],
+ "3560070577491": [
+  "Sabor cítrico",
+  "Carrefour",
+  1.0,
+  "https://images.openfoodfacts.org/images/products/356/007/057/7491/front_fr.28.200.jpg",
+  "Bebidas"
+ ],
+ "3560071176457": [
+  "Gaseosa",
+  "Carrefour BioCarrefour",
+  25.0,
+  "https://images.openfoodfacts.org/images/products/356/007/117/6457/front_fr.57.200.jpg",
+  "Bebidas"
+ ],
+ "5449000006011": [
+  "Fanta Limón",
+  "fanta",
+  19.0,
+  "https://images.openfoodfacts.org/images/products/544/900/000/6011/front_en.87.200.jpg",
+  "Bebidas"
+ ],
+ "8410494300777": [
+  "Bitter Kas",
+  "CIA. DE BEBIDAS PEPSICO S.L.",
+  19.0,
+  "https://images.openfoodfacts.org/images/products/841/049/430/0777/front_es.37.200.jpg",
+  "Bebidas"
+ ],
+ "5449000005991": [
+  "FANTA can 25 cl",
+  "fanta",
+  32.0,
+  "https://images.openfoodfacts.org/images/products/544/900/000/5991/front_en.27.200.jpg",
+  "Bebidas"
+ ],
+ "5449000205568": [
+  "Sprite 2ltr",
+  "COCA-COLA SERVICES SA/NV",
+  9.0,
+  "https://images.openfoodfacts.org/images/products/544/900/020/5568/front_es.73.200.jpg",
+  "Bebidas"
+ ],
+ "8410283001106": [
+  "Gaseosa cero calorías",
+  "SCHWEPPES S.A.",
+  0.0,
+  "https://images.openfoodfacts.org/images/products/841/028/300/1106/front_es.5.200.jpg",
+  "Bebidas"
+ ],
+ "8414100301752": [
+  "Schweppes Limón 33cl",
+  "Schweppes",
+  19.0,
+  "https://images.openfoodfacts.org/images/products/841/410/030/1752/front_es.43.200.jpg",
+  "Bebidas"
+ ],
+ "4000177158210": [
+  "4000177158210",
+  "CAPRI-SUN",
+  34.0,
+  null,
+  "Bebidas"
+ ],
+ "8402001042843": [
+  "Tónica",
+  "",
+  22.0,
+  "https://images.openfoodfacts.org/images/products/840/200/104/2843/front_es.3.200.jpg",
+  "Bebidas"
+ ],
+ "20514952": [
+  "Lemon",
+  "Freeway",
+  36.0,
+  null,
+  "Bebidas"
+ ],
+ "7801610000571": [
+  "Bebida Botella sabor Original",
+  "coca-cola",
+  44.0,
+  "https://images.openfoodfacts.org/images/products/780/161/000/0571/front_es.18.200.jpg",
+  "Bebidas"
+ ],
+ "3270190005230": [
+  "Tonic",
+  "carrefour",
+  19.0,
+  "https://images.openfoodfacts.org/images/products/327/019/000/5230/front_fr.71.200.jpg",
+  "Bebidas"
+ ],
+ "8402001042904": [
+  "Cola",
+  "hacendado",
+  41.5151515151515,
+  "https://images.openfoodfacts.org/images/products/840/200/104/2904/front_en.3.200.jpg",
+  "Bebidas"
+ ],
+ "8480000290731": [
+  "Refresco cola zero azúcar",
+  "MERCADONA",
+  0.5,
+  "https://images.openfoodfacts.org/images/products/848/000/029/0731/front_es.28.200.jpg",
+  "Bebidas"
+ ],
+ "7801610350355": [
+  "Coca-Cola Zero Azúcar",
+  "Coca-Cola",
+  0.2,
+  "https://images.openfoodfacts.org/images/products/780/161/035/0355/front_es.44.200.jpg",
+  "Bebidas"
+ ],
+ "3560070829903": [
+  "Tonic",
+  "carrefour",
+  1.0,
+  "https://images.openfoodfacts.org/images/products/356/007/082/9903/front_fr.76.200.jpg",
+  "Bebidas"
+ ],
+ "9350271000102": [
+  "Kombucha",
+  "Remedy",
+  2.8,
+  "https://images.openfoodfacts.org/images/products/935/027/100/0102/front_en.27.200.jpg",
+  "Bebidas"
+ ],
+ "0049000067729": [
+  "Fanta Berry",
+  "fanta",
+  42.2535211267606,
+  "https://images.openfoodfacts.org/images/products/004/900/006/7729/front_en.79.200.jpg",
+  "Bebidas"
+ ],
+ "0849429003359": [
+  "Zero Sugar Soda",
+  "Zevia",
+  0.0,
+  "https://images.openfoodfacts.org/images/products/084/942/900/3359/front_en.16.200.jpg",
+  "Bebidas"
+ ],
+ "3560071436780": [
+  "Ginger ale",
+  "Carrefour",
+  30.0,
+  "https://images.openfoodfacts.org/images/products/356/007/143/6780/front_fr.15.200.jpg",
+  "Bebidas"
+ ],
+ "5449000195364": [
+  "Coca-Cola Zero Azúcar Cherry",
+  "COCA-COLA SERVICES SA/NV",
+  0.606060606060606,
+  "https://images.openfoodfacts.org/images/products/544/900/019/5364/front_fr.32.200.jpg",
+  "Bebidas"
+ ],
+ "8410494300739": [
+  "Kas Limon",
+  "Kas",
+  21.0,
+  "https://images.openfoodfacts.org/images/products/841/049/430/0739/front_es.59.200.jpg",
+  "Bebidas"
+ ],
+ "0012000171741": [
+  "Diet Pepsi",
+  "Pepsi",
+  0.0,
+  "https://images.openfoodfacts.org/images/products/001/200/017/1741/front_en.25.200.jpg",
+  "Bebidas"
+ ],
+ "0049000014242": [
+  "Fanta grape",
+  "fanta",
+  47.88,
+  "https://images.openfoodfacts.org/images/products/004/900/001/4242/front_fr.61.200.jpg",
+  "Bebidas"
+ ],
+ "5449000136336": [
+  "Pack Coca-Cola Zero azúcar",
+  "Coca-Cola",
+  0.2,
+  "https://images.openfoodfacts.org/images/products/544/900/013/6336/front_es.32.200.jpg",
+  "Bebidas"
+ ],
+ "7501055302925": [
+  "Coca-Cola 2L",
+  "Coca-Cola",
+  30.0,
+  "https://images.openfoodfacts.org/images/products/750/105/530/2925/front_es.27.200.jpg",
+  "Bebidas"
+ ],
+ "7790895067556": [
+  "Coca zero 1,5l",
+  "Coca cola",
+  0.0,
+  "https://images.openfoodfacts.org/images/products/779/089/506/7556/front_es.29.200.jpg",
+  "Bebidas"
+ ],
+ "8410055885101": [
+  "La limonada de Font Vella",
+  "font-vella",
+  13.0,
+  "https://images.openfoodfacts.org/images/products/841/005/588/5101/front_es.54.200.jpg",
+  "Bebidas"
+ ],
+ "8410494301392": [
+  "Pepsi Max",
+  "CIA. DE BEBIDAS PEPSICO S.L.",
+  0.6,
+  "https://images.openfoodfacts.org/images/products/841/049/430/1392/front_es.11.200.jpg",
+  "Bebidas"
+ ],
+ "20329983": [
+  "Cola Zero",
+  "",
+  0.0,
+  "https://images.openfoodfacts.org/images/products/20329983/front_es.3.200.jpg",
+  "Bebidas"
  ]
 }

@@ -91,6 +91,18 @@ function select(arr, v, cb) {
   );
 }
 function photo(i, c = "") {
+  if (i >= 34) {
+    i -= 34;
+    return (
+      '<div class="photo more ' +
+      c +
+      '" style="background-position:' +
+      ((i % 4) * 100) / 3 +
+      "% " +
+      (Math.floor(i / 4) * 100) / 3 +
+      '%"></div>'
+    );
+  }
   if (i >= 9) {
     i -= 9;
     return (
@@ -311,6 +323,7 @@ function add() {
           sub("Aquí aparecerán tus últimas comidas.")) +
         h("Elegir comida") +
         [
+          ["Bebidas", "☕", () => picker((x) => portion(x), false, true)],
           ["Receta", "🍲", () => browse(false)],
           ["Precocinados", "🥘", () => browse(true)],
           ["Ingrediente", "🍅", () => picker((x) => portion(x))],
@@ -335,7 +348,7 @@ function energy(x) {
 }
 function amount(x, update) {
   let u = units(x);
-  x.unit ??= x.cat === "Bebidas" ? "ml" : Object.keys(u)[0];
+  x.unit ??= x.cat === "Bebidas" && x.u.ml ? "ml" : Object.keys(u)[0];
   x.q ??= x.unit === "g" || x.unit === "ml" ? 100 : 1;
   return (
     row(
@@ -350,6 +363,19 @@ function amount(x, update) {
         }) +
         "</label>",
     ) +
+    (x.u.ml && !x.parts && !["Aceites y aliños"].includes(x.cat)
+      ? '<div class="chips">' +
+        (/café/i.test(x.n) ? [30, 60, 150, 200] : [150, 200, 250, 330, 500])
+          .map((v) =>
+            btn(v + " ml", () => {
+              x.q = v;
+              x.unit = "ml";
+              render();
+            }),
+          )
+          .join("") +
+        "</div>"
+      : "") +
     (x.u.g && !x.parts
       ? btn("＋ Guardar otra medida", () => measure(x), "plain")
       : "")
@@ -480,64 +506,172 @@ function portion(x, index) {
     update();
   });
 }
-function picker(done, chooseAmount = false) {
-  let cat = "Todas",
-    query = "";
+function matchesText(text, q) {
+  const clean = (s) => normText(s).replace(/[^a-z0-9]/g, "");
+  return q
+    .trim()
+    .split(/\s+/)
+    .every((t) => clean(text).includes(clean(t)));
+}
+function picker(done, chooseAmount = false, drinks = false) {
+  let cat = drinks ? "Bebidas" : "Todas",
+    query = "",
+    take = 24;
   const all = [...Object.values(foods), ...Object.values(db.products)];
-  const norm = (s) =>
-    s
-      .toLowerCase()
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "");
+  function refresh() {
+    take = 24;
+    list();
+  }
   function list() {
+    const beverages = cat === "Bebidas";
+    const options = all.filter(
+      (x) =>
+        (cat === "Todas" ||
+          x.cat === cat ||
+          (beverages && x.u.ml && x.cat !== "Aceites y aliños")) &&
+        matchesText(x.n + " " + x.cat, query),
+    );
+    if (beverages)
+      options.sort(
+        (a, b) => Number(b.cat === "Bebidas") - Number(a.cat === "Bebidas"),
+      );
+    const mixed =
+      drinks && beverages
+        ? defaults.filter((r) => r.cat === "Bebidas" && matchesText(r.n, query))
+        : [];
+    const brands =
+      beverages || (cat === "Todas" && query.trim().length > 1)
+        ? localMeals.filter(
+            (x) =>
+              (!beverages || x.cat === "Bebidas") &&
+              !db.products[x.id] &&
+              matchesText(x.n, query),
+          )
+        : [];
+    const listItems = [
+      ...options.slice(0, 4),
+      ...mixed,
+      ...options.slice(4),
+      ...brands,
+    ];
     $("results").innerHTML =
-      all
-        .filter(
-          (x) =>
-            (cat === "Todas" || x.cat === cat) &&
-            norm(x.n).includes(norm(query)),
-        )
+      btn(
+        "Buscar en Open Food Facts",
+        () => online(1, query, beverages ? "Bebidas" : "Todas", productRow),
+        "plain",
+      ) +
+      '<section id="online"></section>' +
+      (listItems.length
+        ? sub(listItems.length + " resultados")
+        : sub("Sin coincidencias locales")) +
+      listItems
+        .slice(0, take)
         .map((x) =>
-          item(
-            x,
-            cal(x.k) + " / 100 " + Object.keys(x.u)[0] + " · " + esc(x.source),
-            () => {
-              stack.pop();
-              let y = copy(x);
-              if (!chooseAmount) return done(y);
-              go(() => {
-                function update() {
-                  $("part").textContent = valid(y) ? cal(energy(y)) : "—";
-                }
-                page(
-                  y.n,
-                  amount(y, update) + '<b id="part"></b>',
-                  primary("Añadir al plato", () => {
-                    if (valid(y)) {
-                      y.kcal = energy(y);
-                      stack.pop();
-                      done(y);
-                    }
-                  }),
-                );
-                update();
-              });
-            },
-          ),
+          x.parts
+            ? item(x, cal(batch(x)) + " / ración", () => done(dish(x)))
+            : x.k == null
+              ? productRow(x)
+              : item(
+                  x,
+                  (x.basis
+                    ? cal(x.value) + " / " + x.basis
+                    : cal(x.k * (x.u.ml || 1)) +
+                      " / 100 " +
+                      (x.u.ml ? "ml" : Object.keys(x.u)[0])) +
+                    " · " +
+                    esc(x.source),
+                  () => {
+                    stack.pop();
+                    let y = copy(x);
+                    if (!chooseAmount) return done(y);
+                    pickExtra(y);
+                  },
+                ),
         )
-        .join("") || sub("Sin coincidencias");
+        .join("") +
+      (listItems.length > take
+        ? btn(
+            "Ver más",
+            () => {
+              take += 24;
+              list();
+            },
+            "plain",
+          )
+        : "");
+  }
+  function pickExtra(y) {
+    go(() => {
+      function update() {
+        $("part").textContent = valid(y) ? cal(energy(y)) : "—";
+      }
+      page(
+        y.n,
+        amount(y, update) + '<b id="part"></b>',
+        primary("Añadir al plato", () => {
+          if (valid(y)) {
+            y.kcal = energy(y);
+            stack.pop();
+            done(y);
+          }
+        }),
+      );
+      update();
+    });
+  }
+  function productRow(x) {
+    return item(
+      x,
+      (x.value != null ? cal(x.value) + " / " + x.basis : "Revisar etiqueta") +
+        " · Open Food Facts",
+      () =>
+        manual(db.products[x.id] || x, (y) => {
+          stack.pop();
+          stack.pop();
+          if (!chooseAmount) return done(y);
+          pickExtra(y);
+        }),
+    );
   }
   go(() => {
     page(
-      "Ingredientes",
-      field("Buscar ingrediente", "search", query, "text", (v) => {
-        query = v;
-        list();
-      }) +
+      drinks ? "Bebidas" : "Ingredientes",
+      field(
+        drinks ? "Buscar café, refresco o marca" : "Buscar ingrediente",
+        "search",
+        query,
+        "text",
+        (v) => {
+          query = v;
+          refresh();
+        },
+      ) +
         select(["Todas", ...new Set(all.map((x) => x.cat))], cat, (v) => {
           cat = v;
-          list();
+          refresh();
         }) +
+        (drinks
+          ? '<div class="chips">' +
+            [
+              "Todo",
+              "Café",
+              "Refresco",
+              "Zero",
+              "Té",
+              "Zumo",
+              "Batido",
+              "Cerveza",
+            ]
+              .map((t) =>
+                btn(t, () => {
+                  query = t === "Todo" ? "" : t;
+                  $("search").value = query;
+                  refresh();
+                }),
+              )
+              .join("") +
+            "</div>"
+          : "") +
         '<section id="results"></section>',
     );
     list();
@@ -661,7 +795,7 @@ const groups = [
   "Legumbres",
   "Otros",
 ];
-function packaged(code, [name, brand, value, img]) {
+function packaged(code, [name, brand, value, img, group]) {
   let n = name + (brand ? " · " + brand : "");
   let i = [
     /pizza/,
@@ -674,9 +808,9 @@ function packaged(code, [name, brand, value, img]) {
   return {
     id: "p" + code,
     n,
-    cat: groups[i] || "Otros",
+    cat: group || groups[i] || "Otros",
     value,
-    basis: "100 g",
+    basis: group === "Bebidas" ? "100 ml" : "100 g",
     img: /^https:\/\/images\.openfoodfacts\.org\//.test(img) ? img : null,
     source: "Open Food Facts · " + code + " · Revisa la etiqueta y la unidad",
   };
@@ -696,6 +830,74 @@ function browse(productsOnly) {
   limit = 16;
   go(recipes);
 }
+async function online(pageNumber, query, category, result) {
+  const box = $("online");
+  box.textContent = "Buscando en España…";
+  const filters = {
+    Bebidas: "beverages",
+    Pizzas: "pizzas",
+    "Sopas y cremas": "soups",
+    Arroces: "rice-dishes",
+    Pastas: "pasta-dishes",
+    Ensaladas: "salads",
+    Legumbres: "legumes",
+  };
+  const term = query.replace(/[^\p{L}\p{N} ]/gu, " ").trim();
+  const q =
+    'countries:"en:spain"' +
+    (filters[category]
+      ? ' AND categories:"en:' + filters[category] + '"'
+      : "") +
+    (term ? " AND (" + term + ")" : "");
+  try {
+    const params = new URLSearchParams({
+      q,
+      langs: "es",
+      page_size: 16,
+      page: pageNumber,
+      fields:
+        "code,product_name,product_name_es,brands,nutriments,image_front_small_url,categories",
+    });
+    const res = await fetch(
+      "https://search.openfoodfacts.org/search?" + params,
+      { signal: AbortSignal.timeout(12000) },
+    );
+    const data = await res.json();
+    if (!box.isConnected) return;
+    const hits = data.hits
+      .filter(
+        (x) => /^\d+$/.test(x.code) && (x.product_name_es || x.product_name),
+      )
+      .map((x) =>
+        packaged(x.code, [
+          x.product_name_es || x.product_name,
+          x.brands?.[0]?.replace(/^xx:/, ""),
+          x.nutriments?.["energy-kcal_100g"],
+          x.image_front_small_url,
+          x.categories?.includes("en:beverages") ? "Bebidas" : null,
+        ]),
+      );
+    box.innerHTML =
+      h("Open Food Facts") +
+      (hits.map(result).join("") || sub("Sin resultados en línea")) +
+      row(
+        pageNumber > 1
+          ? btn("Anterior", () =>
+              online(pageNumber - 1, query, category, result),
+            )
+          : "",
+        pageNumber < data.page_count
+          ? btn("Siguiente", () =>
+              online(pageNumber + 1, query, category, result),
+            )
+          : "",
+      );
+    box.scrollIntoView();
+  } catch {
+    box.textContent =
+      "Sin conexión con Open Food Facts. Puedes usar el catálogo local.";
+  }
+}
 function recipes() {
   let all = packed ? localMeals : mine ? Object.values(db.recipes) : defaults;
   const categories = ["Todas", ...new Set(all.map((x) => x.cat))];
@@ -708,7 +910,8 @@ function recipes() {
     if (packed)
       return item(
         x,
-        (x.value != null ? cal(x.value) + " / 100 g* · " : "") + esc(x.cat),
+        (x.value != null ? cal(x.value) + " / " + x.basis + "* · " : "") +
+          esc(x.cat),
         () => manual(db.products[x.id] || x),
       );
     return btn(
@@ -718,14 +921,55 @@ function recipes() {
     );
   }
   function list() {
-    const terms = normText(query).trim().split(/\s+/);
-    const matches = all.filter((x) => {
-      if (category !== "Todas" && category !== x.cat) return false;
+    const filtered = all.filter((x) => {
       const text = normText(
         [x.n, x.cat, ...(x.parts || []).map((p) => p.n)].join(" "),
       );
-      return terms.every((t) => text.includes(t));
+      return matchesText(text, query);
     });
+    const matches = filtered.filter(
+      (x) => category === "Todas" || category === x.cat,
+    );
+    const counts = categories.map((c) => [
+      c,
+      c === "Todas"
+        ? filtered.length
+        : filtered.filter((x) => x.cat === c).length,
+    ]);
+    function choose(c) {
+      category = c;
+      change();
+    }
+    const link = ([c, n]) =>
+      btn(esc(c) + " · " + n, () => choose(c), c === category ? "active" : "");
+    $("filters").innerHTML =
+      '<div class="chips">' +
+      [
+        counts[0],
+        ...counts
+          .slice(1)
+          .sort((a, b) =>
+            a[0] === category ? -1 : b[0] === category ? 1 : b[1] - a[1],
+          ),
+      ]
+        .slice(0, 6)
+        .map(link)
+        .join("") +
+      "</div>" +
+      '<details><summary>Ver todas las categorías</summary><div class="categoryGrid">' +
+      counts.map(link).join("") +
+      "</div></details>" +
+      (category !== "Todas" || query
+        ? btn(
+            "Limpiar filtros",
+            () => {
+              query = "";
+              $("find").value = "";
+              choose("Todas");
+            },
+            "plain",
+          )
+        : "");
     const singleFamily =
       !packed &&
       !mine &&
@@ -733,7 +977,11 @@ function recipes() {
       matches.every((x) => x.pic === matches[0].pic);
     $("catalog").innerHTML =
       (packed
-        ? btn("Buscar más en Open Food Facts", () => online(1), "plain") +
+        ? btn(
+            "Buscar más en Open Food Facts",
+            () => online(1, query, category, result),
+            "plain",
+          ) +
           sub("* Comprueba si la etiqueta indica 100 g o 100 ml.") +
           '<section id="online"></section>'
         : "") +
@@ -777,66 +1025,6 @@ function recipes() {
           )
         : "");
   }
-  async function online(pageNumber) {
-    const box = $("online");
-    box.textContent = "Buscando en España…";
-    const filters = {
-      Pizzas: "pizzas",
-      "Sopas y cremas": "soups",
-      Arroces: "rice-dishes",
-      Pastas: "pasta-dishes",
-      Ensaladas: "salads",
-      Legumbres: "legumes",
-    };
-    const term = query.replace(/[^\p{L}\p{N} ]/gu, " ").trim();
-    const q =
-      'countries:"en:spain" AND categories:"en:meals"' +
-      (filters[category]
-        ? ' AND categories:"en:' + filters[category] + '"'
-        : "") +
-      (term ? " AND (" + term + ")" : "");
-    try {
-      const params = new URLSearchParams({
-        q,
-        langs: "es",
-        page_size: 16,
-        page: pageNumber,
-        fields:
-          "code,product_name,product_name_es,brands,nutriments,image_front_small_url",
-      });
-      const res = await fetch(
-        "https://search.openfoodfacts.org/search?" + params,
-        { signal: AbortSignal.timeout(12000) },
-      );
-      const data = await res.json();
-      if (!box.isConnected) return;
-      const hits = data.hits
-        .filter(
-          (x) => /^\d+$/.test(x.code) && (x.product_name_es || x.product_name),
-        )
-        .map((x) =>
-          packaged(x.code, [
-            x.product_name_es || x.product_name,
-            x.brands?.[0]?.replace(/^xx:/, ""),
-            x.nutriments?.["energy-kcal_100g"],
-            x.image_front_small_url,
-          ]),
-        );
-      box.innerHTML =
-        h("Open Food Facts") +
-        (hits.map(result).join("") || sub("Sin resultados en línea")) +
-        row(
-          pageNumber > 1 ? btn("Anterior", () => online(pageNumber - 1)) : "",
-          pageNumber < data.page_count
-            ? btn("Siguiente", () => online(pageNumber + 1))
-            : "",
-        );
-      box.scrollIntoView();
-    } catch {
-      box.textContent =
-        "Sin conexión con Open Food Facts. Puedes usar el catálogo local.";
-    }
-  }
   page(
     "Recetas",
     row(
@@ -865,10 +1053,7 @@ function recipes() {
           change();
         },
       ) +
-      select(categories, category, (v) => {
-        category = v;
-        change();
-      }) +
+      '<section id="filters"></section>' +
       '<section id="catalog"></section>',
     packed
       ? primary("Escanear o crear producto", products)
@@ -900,7 +1085,11 @@ function edit(r) {
   }
   function choose(i) {
     picker((x) => {
-      r.parts[i] = { ...x, q: 100, unit: Object.keys(x.u)[0] };
+      r.parts[i] = {
+        ...x,
+        q: x.u.envase ? 1 : 100,
+        unit: x.cat === "Bebidas" && x.u.ml ? "ml" : Object.keys(x.u)[0],
+      };
       render();
     });
   }
@@ -994,7 +1183,7 @@ function edit(r) {
     update();
   });
 }
-function manual(p = null) {
+function manual(p = null, onSave = (x) => portion(x)) {
   let basis = p?.basis || "100 g";
   go(() =>
     page(
@@ -1030,7 +1219,7 @@ function manual(p = null) {
           db.products[id] = copy(x);
           save();
         }
-        portion(x);
+        onSave(x);
       }),
     ),
   );

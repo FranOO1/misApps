@@ -318,3 +318,36 @@ b {
 .variant b {
   white-space: nowrap;
 }
+.photo.more {
+  background-image: url(mas.jpg);
+  background-size: 400% 400%;
+}
+.categoryGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  margin-bottom: 12px;
+}
+.categoryGrid button {
+  text-align: left;
+  font-size: 14px;
+}
+summary {
+  cursor: pointer;
+  min-height: 48px;
+  color: var(--rust);
+  font-weight: 600;
+  padding: 11px 0;
+}
+#catalog > small {
+  margin: 8px 0 12px;
+}
+.chips {
+  scrollbar-width: none;
+}
+.chips button {
+  flex: 0 0 auto;
+}
+.chips {
+  padding-right: 8px;
+}

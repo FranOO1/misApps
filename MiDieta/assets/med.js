@@ -301,6 +301,203 @@ const families = [
     },
   ],
 ];
+Object.assign(ids, {
+  cafe: 171891,
+  americano: 171890,
+  descafeinado: 171889,
+  semi: 171267,
+  desnatada: 171269,
+  soja: 172446,
+  vegetal: 174832,
+  cacao: 169593,
+  azucar: 169655,
+  mango: 169910,
+  kiwi: 168153,
+  frambuesa: 167755,
+  arandanos: 171711,
+  pera: 169118,
+  manzana: 171688,
+  griego: 170894,
+  chia: 170554,
+  calamar: 174223,
+  cuscus: 169700,
+  pulpo: 174218,
+  ternera: 174030,
+  cerdo: 168249,
+  pavo: 171496,
+  integral: 172688,
+  tofu: 172475,
+  negra: 173735,
+  tortilla: 175036,
+  coliflor: 169986,
+  esparrago: 168389,
+  puerro: 169246,
+  boniato: 168482,
+  cabra: 173435,
+  pistacho: 170184,
+});
+families.push(
+  [
+    "Bebidas",
+    "cafe30",
+    {
+      "Café con leche": "leche150",
+      "Café cortado": "semi30",
+      "Café con leche y azúcar": "semi150 azucar5",
+      "Capuchino con cacao": "leche100 cacao3",
+    },
+  ],
+  [
+    "Bebidas",
+    "americano100",
+    {
+      "Café frío con soja": "soja120",
+      "Café helado de almendra": "vegetal120",
+      "Café moca frío": "cacao6 leche120 azucar5",
+      "Café con leche desnatada": "desnatada120",
+    },
+  ],
+  [
+    "Bebidas",
+    "platano70",
+    {
+      "Batido de fresa y plátano": "fresa100 leche160",
+      "Batido de mango": "mango120 yogur100",
+      "Batido de frutos rojos": "frambuesa60 arandanos60 soja140",
+      "Batido de cacao": "cacao10 vegetal170 avena25",
+    },
+  ],
+  [
+    "Desayunos",
+    "griego150",
+    {
+      "Yogur griego con kiwi": "kiwi80 chia10",
+      "Yogur con mango y pistachos": "mango90 pistacho20",
+      "Yogur con manzana y avena": "manzana100 avena30",
+      "Yogur con pera y cacao": "pera110 cacao5 nuez15",
+    },
+  ],
+  [
+    "Arroces",
+    "arroz175 calamar100 aceite9 tomate60",
+    {
+      "Arroz con calamares": "cebolla45 ajo4",
+      "Arroz del señoret": "gamba80 mejillon60",
+      "Arroz con pulpo y calamar": "pulpo90 rojo50",
+      "Arroz de mar y montaña": "pollo80 setas75",
+    },
+  ],
+  [
+    "Ensaladas",
+    "cuscus150 aceite8 limon15",
+    {
+      "Cuscús de verduras": "calabacin80 rojo60 cebolla30",
+      "Cuscús con garbanzos": "garbanzo100 tomate90",
+      "Cuscús con pavo": "pavo90 pepino60",
+      "Cuscús de feta y pistachos": "feta45 pistacho20 tomate90",
+    },
+  ],
+  [
+    "Pescados",
+    "pulpo180 aceite10",
+    {
+      "Pulpo a la gallega": "patata180",
+      "Salpicón de pulpo": "verde70 cebolla40 tomate120 vinagre10",
+      "Pulpo a la plancha": "ajo5 limon20 esparrago130",
+      "Pulpo con alubias": "alubia140 rojo60",
+    },
+  ],
+  [
+    "Carnes",
+    "ternera125 huevo20 pan15 aceite7",
+    {
+      "Albóndigas con tomate": "tomate150 ajo4",
+      "Albóndigas a la jardinera": "guisante70 zanahoria60 cebolla50",
+      "Albóndigas con almendras": "almendra25 ajo4 cebolla40",
+      "Albóndigas con setas": "setas130 cebolla50",
+    },
+  ],
+  [
+    "Carnes",
+    "cerdo160 aceite8",
+    {
+      "Solomillo con manzana": "manzana120 cebolla50",
+      "Solomillo al ajillo": "ajo8 patata160",
+      "Solomillo con setas": "setas150 puerro50",
+      "Solomillo con boniato": "boniato160 limon15",
+    },
+  ],
+  [
+    "Bocadillos",
+    "integral85 pavo75 tomate50",
+    {
+      "Bocadillo integral de pavo": "lechuga40 aceite5",
+      "Sándwich de pavo y aguacate": "aguacate60",
+      "Sándwich de pavo y huevo": "huevo50 espinaca25",
+      "Bocadillo de pavo y queso de cabra": "cabra40",
+    },
+  ],
+  [
+    "Vegetales",
+    "tofu130 aceite7",
+    {
+      "Tofu con verduras": "rojo60 calabacin90 zanahoria60",
+      "Tofu con arroz y brócoli": "arroz130 brocoli110",
+      "Tofu con quinoa": "quinoa140 espinaca65",
+      "Tofu al limón": "limon25 ajo4 esparrago110",
+    },
+  ],
+  [
+    "Cenas rápidas",
+    "tortilla65 negra100 tomate60",
+    {
+      "Tacos de alubias negras": "aguacate65 cebolla30",
+      "Tacos de pollo": "pollo80 lechuga30",
+      "Tacos de ternera": "ternera85 rojo50",
+      "Tacos de gambas": "gamba90 limon20",
+    },
+  ],
+  [
+    "Verduras",
+    "coliflor230 aceite7 parmesano20",
+    {
+      "Coliflor gratinada": "mozzarella45",
+      "Coliflor al ajo": "ajo5 almendra15",
+      "Coliflor con jamón": "jamon45 puerro50",
+      "Coliflor con bacalao": "bacalao105",
+    },
+  ],
+  [
+    "Cenas rápidas",
+    "esparrago110 huevo100 aceite8",
+    {
+      "Tortilla de espárragos": "cebolla35",
+      "Revuelto de espárragos y gambas": "gamba75",
+      "Revuelto de espárragos y pavo": "pavo60",
+      "Tortilla de espárragos y queso": "cabra35",
+    },
+  ],
+  [
+    "Cuchara",
+    "puerro150 patata100 aceite7",
+    {
+      "Vichyssoise ligera": "semi100 cebolla35",
+      Porrusalda: "zanahoria80 bacalao95",
+      "Crema de puerro y pera": "pera95 yogur40",
+      "Sopa de puerro y pollo": "pollo85 zanahoria55",
+    },
+  ],
+  [
+    "Verduras",
+    "boniato200 aceite7",
+    {
+      "Boniato asado con feta": "feta55 espinaca45",
+      "Boniato con garbanzos": "garbanzo100 yogur45",
+      "Boniato relleno de atún": "atun85 tomate80",
+      "Boniato con queso de cabra": "cabra45 nuez15",
+    },
+  ],
+);
 const mediterranean = families.flatMap(([cat, base, variants], i) =>
   Object.entries(variants).map(([n, extra]) => ({
     n,

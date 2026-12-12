@@ -36,4 +36,12 @@ La base derivada assets/prepared.js se distribuye bajo [ODbL 1.0](https://openda
 
 La app consulta version.json al arrancar y desde Ajustes. Descarga el APK solo tras confirmar y comprueba su SHA-256, paquete, versión superior y certificado antes de abrir el instalador. Android puede pedir permiso para instalar aplicaciones desde Mi Dieta. No desinstales la versión anterior.
 
-Para activar Actions, configura MIDIETA_KEYSTORE_BASE64 en los secretos de Actions del repositorio con el contenido de la clave original codificado en base64. Es privado. No lo incluyas en Git ni en registros. La publicación se ejecuta en main al modificar MiDieta o desde Run workflow. El código de versión es 4 más el número de ejecución. La rama independiente midieta-stable publica el APK y sus metadatos juntos.
+Para activar Actions, configura MIDIETA_KEYSTORE_BASE64 en los secretos de Actions del repositorio con el contenido de la clave original codificado en base64. Es privado. No lo incluyas en Git ni en registros. La publicación se ejecuta en main al modificar MiDieta o desde Run workflow. El código de versión es 5 más el número de ejecución. La rama independiente midieta-stable publica el APK y sus metadatos juntos.
+
+## Versión 1.3
+
+Desde Añadir comida → Bebidas se pueden registrar cafés, refrescos y batidos, o buscar por marca. Los botones en ml son cantidades rápidas. Las conversiones desde gramos usan los pesos USDA por onza líquida o taza. Las bebidas preparadas de la sección Recetas se calculan por ración y sus ingredientes son editables.
+
+El catálogo incluye 121 ingredientes USDA y 171 recetas incluidas sus variantes. El buscador combina texto con categorías, muestra recuentos y admite búsquedas sin tildes. Open Food Facts permite consultar también ingredientes desde el editor. Revisa siempre si la base de la etiqueta corresponde a gramos, mililitros o envase.
+
+Para regenerar los 861 productos locales añade a los archivos de prepared.py la primera página de cada categoría de bebidas con los mismos parámetros de orden, país y tamaño de página indicados arriba. Sustituye meals por sodas, iced-teas, fruit-juices, energy-drinks, plant-milks o iced-coffees y guarda cada respuesta con ese nombre sin extensión. Se incluyen productos de cero kcal. El contenido de la API cambia con el tiempo.
