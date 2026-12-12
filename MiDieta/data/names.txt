@@ -1,0 +1,64 @@
+167902 Carne picada de cerdo cruda
+167818 Lomo de cerdo crudo con grasa
+167843 Paleta de cerdo cruda con grasa
+167845 Paleta de cerdo cruda magra
+167853 Costillas de cerdo crudas con grasa
+167859 Manitas de cerdo crudas
+167862 Hígado de cerdo crudo
+168230 Lomo de cerdo magro crudo
+168238 Chuleta de cerdo cruda con hueso y grasa
+168270 Riñones de cerdo crudos
+168286 Chuleta de cerdo cruda sin hueso con grasa
+168604 Tahini · crema de sésamo
+170189 Tahini de sésamo tostado
+169985 Yuca cruda · mandioca
+170172 Leche de coco cruda
+170416 Perejil fresco
+170859 Nata para montar
+170923 Comino en grano
+170924 Curry en polvo
+170931 Pimienta negra
+172442 Miso
+175142 Lubina cruda · varias especies
+174928 Pan rallado seco
+172806 Pan rallado condimentado
+UK16-070 Merluza cruda · solo carne
+UK16-071 Merluza a la plancha · solo carne
+UK13-657 Lenteja roja seca partida
+UK13-658 Lenteja roja cocida sin sal
+UK11-905 Polenta hidratada sin cocinar
+2514745 Carne picada de cerdo cruda
+167903 Carne picada de cerdo cocinada
+167812 Panceta fresca de cerdo cruda
+168411 Edamame congelado preparado
+168451 Daikon · rábano oriental crudo
+168894 Harina de trigo blanca enriquecida
+168893 Harina de trigo integral
+168215 Plátano macho verde crudo
+169130 Plátano macho amarillo crudo
+169997 Cilantro fresco
+170390 Pak choi · col china cruda
+171009 Mayonesa normal
+171329 Pimentón · paprika
+172183 Clara de huevo cruda
+172184 Yema de huevo cruda
+174536 Caldo de pollo listo para servir
+2685581 Tomate triturado en conserva
+170501 Tomate triturado en conserva
+170904 Kéfir natural bajo en grasa Lifeway
+171016 Aceite de sésamo
+171017 Aceite de girasol linoleico
+171996 Rape cocinado con calor seco
+172790 Hojaldre congelado para hornear
+172805 Levadura química baja en sodio
+171206 Vacuno para guisar · aguja cruda con grasa
+174277 Salsa de soja y trigo
+174531 Salsa de pescado
+175121 Jurel en conserva escurrido
+167619 Ardilla terrestre · carne de Alaska
+168570 Chile picante seco al sol
+170106 Chile rojo fresco
+170497 Chile verde fresco
+171319 Chile en polvo
+173468 Sal de mesa
+168833 Azúcar moreno
