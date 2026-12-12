@@ -71,5 +71,31 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as profile:
     tap('Progreso')
     p.locator('.week button:not(:has(.missing))').first.tap()
     assert p.evaluate('day') in [today,yesterday]
-    print('OK',x['kcal'],n)
+    tap('Hoy')
+    assert p.locator('.mini button').count()==7
+    assert '91,2 kg' in p.inner_text('.weight')
+    for start, expected in [('93','-1,8 kg'),('90','+1,2 kg')]:
+        tap('⚙ Ajustes')
+        fill('start',start)
+        fill('goal','2100')
+        tap('Guardar ajustes')
+        assert expected in p.inner_text('.weight')
+    p.screenshot(path='/tmp/home.png')
+    tap('Recetas')
+    tap('Recetas de diario')
+    assert p.evaluate('defaults.length===107 && defaults.every(r=>batch(r)>0)')
+    fill('find','salmon')
+    assert p.locator('.card').count()==4
+    p.screenshot(path='/tmp/med.png')
+    fill('find','')
+    p.locator('select').select_option(label='Arroces')
+    assert p.locator('.card').count()==12
+    tap('Precocinados')
+    fill('find','gazpacho')
+    p.locator('#catalog .item').first.tap()
+    assert p.locator('#k').input_value()
+    tap('Guardar producto y continuar')
+    p.locator('footer button').first.tap()
+    assert len(state()['products'])==1
+    print('OK')
     ctx.close()

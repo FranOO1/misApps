@@ -91,6 +91,18 @@ function select(arr, v, cb) {
   );
 }
 function photo(i, c = "") {
+  if (i >= 9) {
+    i -= 9;
+    return (
+      '<div class="photo med ' +
+      c +
+      '" style="background-position:' +
+      (i % 5) * 25 +
+      "% " +
+      Math.floor(i / 5) * 25 +
+      '%"></div>'
+    );
+  }
   return (
     '<div class="photo ' +
     c +
@@ -105,7 +117,7 @@ function thumb(x) {
   return x.pic != null
     ? photo(x.pic, "thumb")
     : x.img
-      ? '<img src="' + esc(x.img) + '">'
+      ? '<img loading="lazy" alt="🏷️" src="' + esc(x.img) + '">'
       : '<span class="thumb">' + (x.icon || "🏷️") + "</span>";
 }
 function item(x, info, f, end = "›") {
@@ -262,6 +274,7 @@ function today() {
           )
         : "kcal") +
       "</section>" +
+      preview() +
       h("Comidas") +
       (list.length
         ? list
@@ -293,7 +306,8 @@ function add() {
           sub("Aquí aparecerán tus últimas comidas.")) +
         h("Elegir comida") +
         [
-          ["Receta", "🍲", () => go(recipes)],
+          ["Receta", "🍲", () => browse(false)],
+          ["Precocinados", "🥘", () => browse(true)],
           ["Ingrediente", "🍅", () => picker((x) => portion(x))],
           ["Producto envasado", "🏷️", products],
           ["Entrada manual", "✎", () => manual()],
@@ -624,49 +638,240 @@ function dish(r) {
     unit: "ración",
   };
 }
+// Intercala familias para mostrar más variedad en la primera pantalla.
+for (let variant = 0; variant < 4; variant++) {
+  defaults.push(...mediterranean.filter((_, index) => index % 4 === variant));
+}
+const normText = (s) =>
+  s
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
+const groups = [
+  "Pizzas",
+  "Sopas y cremas",
+  "Arroces",
+  "Pastas",
+  "Ensaladas",
+  "Legumbres",
+  "Otros",
+];
+function packaged(code, [name, brand, value, img]) {
+  let n = name + (brand ? " · " + brand : "");
+  let i = [
+    /pizza/,
+    /crema|sopa|gazpacho|salmorejo|caldo/,
+    /paella|arroz|risotto/,
+    /pasta|ramen|noodle|lasa[gñ]|macarr|spag|raviol|fideo/,
+    /ensalada|salad|tabul|taboul/,
+    /garbanz|lentej|alubia|fabada/,
+  ].findIndex((re) => re.test(normText(name)));
+  return {
+    id: "p" + code,
+    n,
+    cat: groups[i] || "Otros",
+    value,
+    basis: "100 g",
+    img: /^https:\/\/images\.openfoodfacts\.org\//.test(img) ? img : null,
+    source: "Open Food Facts · " + code + " · Revisa la etiqueta y la unidad",
+  };
+}
+const localMeals = Object.entries(prepared).map(([code, x]) =>
+  packaged(code, x),
+);
+let packed = false,
+  query = "",
+  category = "Todas",
+  limit = 16;
+function browse(productsOnly) {
+  packed = productsOnly;
+  mine = false;
+  query = "";
+  category = "Todas";
+  limit = 16;
+  go(recipes);
+}
 function recipes() {
-  let a = mine ? Object.values(db.recipes) : defaults;
+  let all = packed ? localMeals : mine ? Object.values(db.recipes) : defaults;
+  const categories = ["Todas", ...new Set(all.map((x) => x.cat))];
+  if (!categories.includes(category)) category = "Todas";
+  function change() {
+    limit = 16;
+    list();
+  }
+  function result(x) {
+    if (packed)
+      return item(
+        x,
+        (x.value != null ? cal(x.value) + " / 100 g* · " : "") + esc(x.cat),
+        () => manual(db.products[x.id] || x),
+      );
+    return btn(
+      photo(x.pic) + esc(x.n) + sub(cal(batch(x) / x.count) + " / ración"),
+      () => (stack.length > 1 ? portion(dish(x)) : edit(copy(x))),
+      "card",
+    );
+  }
+  function list() {
+    const terms = normText(query).trim().split(/\s+/);
+    const matches = all.filter((x) => {
+      if (category !== "Todas" && category !== x.cat) return false;
+      const text = normText(
+        [x.n, x.cat, ...(x.parts || []).map((p) => p.n)].join(" "),
+      );
+      return terms.every((t) => text.includes(t));
+    });
+    const singleFamily =
+      !packed &&
+      !mine &&
+      matches.length > 1 &&
+      matches.every((x) => x.pic === matches[0].pic);
+    $("catalog").innerHTML =
+      (packed
+        ? btn("Buscar más en Open Food Facts", () => online(1), "plain") +
+          sub("* Comprueba si la etiqueta indica 100 g o 100 ml.") +
+          '<section id="online"></section>'
+        : "") +
+      sub(matches.length + (packed ? " productos locales" : " recetas")) +
+      (singleFamily
+        ? '<div class="family">' +
+          photo(matches[0].pic) +
+          matches
+            .map((x) =>
+              btn(
+                row(
+                  '<span class="grow">' + esc(x.n) + "</span>",
+                  "<b>" + cal(batch(x) / x.count) + "</b>",
+                ),
+                () => (stack.length > 1 ? portion(dish(x)) : edit(copy(x))),
+                "card variant",
+              ),
+            )
+            .join("") +
+          "</div>"
+        : '<div class="' +
+          (packed ? "packages" : "grid") +
+          '">' +
+          matches.slice(0, limit).map(result).join("") +
+          "</div>") +
+      (matches.length > limit
+        ? btn(
+            "Ver más",
+            () => {
+              limit += 16;
+              list();
+            },
+            "plain",
+          )
+        : "") +
+      (!matches.length
+        ? sub(
+            mine && !all.length
+              ? "Guarda una versión de una receta de diario."
+              : "Prueba otra palabra o categoría.",
+          )
+        : "");
+  }
+  async function online(pageNumber) {
+    const box = $("online");
+    box.textContent = "Buscando en España…";
+    const filters = {
+      Pizzas: "pizzas",
+      "Sopas y cremas": "soups",
+      Arroces: "rice-dishes",
+      Pastas: "pasta-dishes",
+      Ensaladas: "salads",
+      Legumbres: "legumes",
+    };
+    const term = query.replace(/[^\p{L}\p{N} ]/gu, " ").trim();
+    const q =
+      'countries:"en:spain" AND categories:"en:meals"' +
+      (filters[category]
+        ? ' AND categories:"en:' + filters[category] + '"'
+        : "") +
+      (term ? " AND (" + term + ")" : "");
+    try {
+      const params = new URLSearchParams({
+        q,
+        langs: "es",
+        page_size: 16,
+        page: pageNumber,
+        fields:
+          "code,product_name,product_name_es,brands,nutriments,image_front_small_url",
+      });
+      const res = await fetch(
+        "https://search.openfoodfacts.org/search?" + params,
+        { signal: AbortSignal.timeout(12000) },
+      );
+      const data = await res.json();
+      if (!box.isConnected) return;
+      const hits = data.hits
+        .filter(
+          (x) => /^\d+$/.test(x.code) && (x.product_name_es || x.product_name),
+        )
+        .map((x) =>
+          packaged(x.code, [
+            x.product_name_es || x.product_name,
+            x.brands?.[0]?.replace(/^xx:/, ""),
+            x.nutriments?.["energy-kcal_100g"],
+            x.image_front_small_url,
+          ]),
+        );
+      box.innerHTML =
+        h("Open Food Facts") +
+        (hits.map(result).join("") || sub("Sin resultados en línea")) +
+        row(
+          pageNumber > 1 ? btn("Anterior", () => online(pageNumber - 1)) : "",
+          pageNumber < data.page_count
+            ? btn("Siguiente", () => online(pageNumber + 1))
+            : "",
+        );
+      box.scrollIntoView();
+    } catch {
+      box.textContent =
+        "Sin conexión con Open Food Facts. Puedes usar el catálogo local.";
+    }
+  }
   page(
     "Recetas",
     row(
-      ...["Recetas de diario", "Mis recetas"].map((t, i) =>
+      ...["Recetas de diario", "Mis recetas", "Precocinados"].map((t, i) =>
         btn(
           t,
           () => {
-            mine = !!i;
+            packed = i === 2;
+            mine = i === 1;
+            query = "";
+            category = "Todas";
+            limit = 16;
             render();
           },
-          "grow " + (mine === !!i ? "active" : ""),
+          "grow mode " + ((packed ? 2 : mine ? 1 : 0) === i ? "active" : ""),
         ),
       ),
     ) +
-      [...new Set(a.map((x) => x.cat))]
-        .map(
-          (cat) =>
-            h(cat) +
-            '<div class="grid">' +
-            a
-              .filter((x) => x.cat === cat)
-              .map((x) =>
-                btn(
-                  photo(x.pic) +
-                    esc(x.n) +
-                    sub(cal(batch(x) / x.count) + " / ración"),
-                  () => (stack.length > 1 ? portion(dish(x)) : edit(copy(x))),
-                  "card",
-                ),
-              )
-              .join("") +
-            "</div>",
-        )
-        .join("") +
-      (!a.length
-        ? "<p>Guarda tu primera versión desde Recetas de diario.</p>"
-        : ""),
-    primary("＋ Crear receta", () =>
-      edit({ n: "", count: 1, pic: 7, parts: [] }),
-    ),
+      field(
+        packed ? "Buscar producto o marca" : "Buscar receta o ingrediente",
+        "find",
+        query,
+        "text",
+        (v) => {
+          query = v;
+          change();
+        },
+      ) +
+      select(categories, category, (v) => {
+        category = v;
+        change();
+      }) +
+      '<section id="catalog"></section>',
+    packed
+      ? primary("Escanear o crear producto", products)
+      : primary("＋ Crear receta", () =>
+          edit({ n: "", count: 1, pic: 7, parts: [] }),
+        ),
   );
+  list();
 }
 function edit(r) {
   function check() {
@@ -702,6 +907,9 @@ function edit(r) {
     db.recipes[r.id] = copy(r);
     save();
     mine = true;
+    packed = false;
+    query = "";
+    category = "Todas";
     root(1);
   }
   go(() => {
@@ -980,16 +1188,94 @@ function graph(dates) {
     )
   );
 }
-function progress() {
-  let m = monday(weekDay),
+function weekStats(d) {
+  let m = monday(d),
     days = Array.from({ length: 7 }, (_, i) => shift(m, i)),
-    a = days.map(total),
-    max = Math.max(1, ...a),
-    s = a.reduce((x, y) => x + y),
-    n = days.filter((d) => db.days[d]?.length).length;
+    a = days.map(total);
+  return {
+    m,
+    days,
+    a,
+    max: Math.max(1, ...a),
+    s: a.reduce((x, y) => x + y),
+    n: days.filter((d) => db.days[d]?.length).length,
+  };
+}
+function weightStats() {
   let dates = Object.keys(db.weights).sort(),
-    last = db.weights[dates.at(-1)],
-    delta = last - (db.start || db.weights[dates[0]]);
+    last = db.weights[dates.at(-1)];
+  return { dates, last, delta: last - (db.start || db.weights[dates[0]]) };
+}
+function preview() {
+  const { last, dates, delta } = weightStats(),
+    { s, n } = weekStats(day);
+  return (
+    btn(
+      row(
+        "<span>" +
+          sub(last ? "Último peso · " + pretty(dates.at(-1)) : "Peso") +
+          "<strong>" +
+          (last ? fmt(last) + " kg" : "Registrar peso") +
+          "</strong></span>",
+        last
+          ? "<span>" +
+              (delta > 0 ? "+" : "") +
+              fmt(delta) +
+              " kg" +
+              sub("desde el inicio") +
+              "</span>"
+          : "＋",
+      ),
+      () => weight(date()),
+      "weight",
+    ) +
+    row(
+      "<strong>Semana · kcal</strong>",
+      btn(
+        n ? cal(s / n) + " de media ›" : "Ver progreso ›",
+        () => {
+          weekDay = day;
+          root(2);
+        },
+        "plain",
+      ),
+    ) +
+    bars(day, true)
+  );
+}
+function bars(anchor, compact = false) {
+  const { days, a, max } = weekStats(anchor);
+  return (
+    '<div class="row week ' +
+    (compact ? "mini" : "") +
+    '">' +
+    days
+      .map((d, i) => {
+        let has = db.days[d]?.length;
+        return btn(
+          (has ? Math.round(a[i]) : "–") +
+            '<div class="bar ' +
+            (has ? "" : "missing") +
+            '" style="height:' +
+            Math.max(9, ((compact ? 41 : 115) * a[i]) / max) +
+            'px"></div>' +
+            "LMXJVSD"[i],
+          () => {
+            if (d <= date()) {
+              day = d;
+              root(0);
+            }
+          },
+          compact && d === day ? "selected" : "",
+        );
+      })
+      .join("") +
+    "</div>"
+  );
+}
+function progress() {
+  const { m, days, n, s } = weekStats(weekDay),
+    { dates, last, delta } = weightStats();
   page(
     "Progreso",
     h("Calorías") +
@@ -1014,28 +1300,8 @@ function progress() {
           ? cal(s / n) + " de media · " + n + " de 7 días registrados"
           : "Sin registros",
       ) +
-      '</p><div class="row week">' +
-      days
-        .map((d, i) => {
-          let has = db.days[d]?.length;
-          return btn(
-            (has ? Math.round(a[i]) : "–") +
-              '<div class="bar ' +
-              (has ? "" : "missing") +
-              '" style="height:' +
-              Math.max(9, (115 * a[i]) / max) +
-              'px"></div>' +
-              "LMXJVSD"[i],
-            () => {
-              if (d <= date()) {
-                day = d;
-                root(0);
-              }
-            },
-          );
-        })
-        .join("") +
-      "</div>" +
+      "</p>" +
+      bars(weekDay) +
       sub("– Sin datos") +
       h("Peso") +
       (last

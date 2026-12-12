@@ -90,6 +90,149 @@ const foods = {
     },
     "source": "USDA FDC 168462"
   },
+  "168448": {
+    "id": "168448",
+    "n": "Calabaza cruda",
+    "icon": "🎃",
+    "cat": "Verduras",
+    "k": 26.0,
+    "u": {
+      "g": 1
+    },
+    "source": "USDA FDC 168448"
+  },
+  "169228": {
+    "id": "169228",
+    "n": "Berenjena",
+    "icon": "🍆",
+    "cat": "Verduras",
+    "k": 25.0,
+    "u": {
+      "g": 1
+    },
+    "source": "USDA FDC 169228"
+  },
+  "169247": {
+    "id": "169247",
+    "n": "Lechuga romana",
+    "icon": "🥬",
+    "cat": "Verduras",
+    "k": 17.0,
+    "u": {
+      "g": 1
+    },
+    "source": "USDA FDC 169247"
+  },
+  "169251": {
+    "id": "169251",
+    "n": "Champiñón",
+    "icon": "🍄",
+    "cat": "Verduras",
+    "k": 22.0,
+    "u": {
+      "g": 1
+    },
+    "source": "USDA FDC 169251"
+  },
+  "169291": {
+    "id": "169291",
+    "n": "Calabacín",
+    "icon": "🥒",
+    "cat": "Verduras",
+    "k": 17.0,
+    "u": {
+      "g": 1
+    },
+    "source": "USDA FDC 169291"
+  },
+  "170108": {
+    "id": "170108",
+    "n": "Pimiento rojo",
+    "icon": "🫑",
+    "cat": "Verduras",
+    "k": 26.0,
+    "u": {
+      "g": 1
+    },
+    "source": "USDA FDC 170108"
+  },
+  "170379": {
+    "id": "170379",
+    "n": "Brócoli",
+    "icon": "🥦",
+    "cat": "Verduras",
+    "k": 34.0,
+    "u": {
+      "g": 1
+    },
+    "source": "USDA FDC 170379"
+  },
+  "170419": {
+    "id": "170419",
+    "n": "Guisantes crudos",
+    "icon": "🫛",
+    "cat": "Verduras",
+    "k": 81.0,
+    "u": {
+      "g": 1
+    },
+    "source": "USDA FDC 170419"
+  },
+  "167746": {
+    "id": "167746",
+    "n": "Limón",
+    "icon": "🍋",
+    "cat": "Fruta",
+    "k": 29.0,
+    "u": {
+      "g": 1
+    },
+    "source": "USDA FDC 167746"
+  },
+  "167762": {
+    "id": "167762",
+    "n": "Fresa",
+    "icon": "🍓",
+    "cat": "Fruta",
+    "k": 32.0,
+    "u": {
+      "g": 1
+    },
+    "source": "USDA FDC 167762"
+  },
+  "169094": {
+    "id": "169094",
+    "n": "Aceitunas negras",
+    "icon": "🫒",
+    "cat": "Fruta",
+    "k": 116.0,
+    "u": {
+      "g": 1
+    },
+    "source": "USDA FDC 169094"
+  },
+  "170187": {
+    "id": "170187",
+    "n": "Nueces",
+    "icon": "🌰",
+    "cat": "Fruta",
+    "k": 654.0,
+    "u": {
+      "g": 1
+    },
+    "source": "USDA FDC 170187"
+  },
+  "170567": {
+    "id": "170567",
+    "n": "Almendras",
+    "icon": "🌰",
+    "cat": "Fruta",
+    "k": 579.0,
+    "u": {
+      "g": 1
+    },
+    "source": "USDA FDC 170567"
+  },
   "171705": {
     "id": "171705",
     "n": "Aguacate",
@@ -112,6 +255,17 @@ const foods = {
       "unidad": 118.0
     },
     "source": "USDA FDC 173944"
+  },
+  "175203": {
+    "id": "175203",
+    "n": "Alubias blancas cocidas",
+    "icon": "🫘",
+    "cat": "Legumbres",
+    "k": 139.0,
+    "u": {
+      "g": 1
+    },
+    "source": "USDA FDC 175203"
   },
   "172420": {
     "id": "172420",
@@ -159,6 +313,39 @@ const foods = {
     },
     "source": "USDA FDC 173757"
   },
+  "168917": {
+    "id": "168917",
+    "n": "Quinoa cocida",
+    "icon": "🌾",
+    "cat": "Pan y cereales",
+    "k": 120.0,
+    "u": {
+      "g": 1
+    },
+    "source": "USDA FDC 168917"
+  },
+  "169737": {
+    "id": "169737",
+    "n": "Pasta cocida",
+    "icon": "🍝",
+    "cat": "Pan y cereales",
+    "k": 158.0,
+    "u": {
+      "g": 1
+    },
+    "source": "USDA FDC 169737"
+  },
+  "173904": {
+    "id": "173904",
+    "n": "Avena en copos",
+    "icon": "🌾",
+    "cat": "Pan y cereales",
+    "k": 379.0,
+    "u": {
+      "g": 1
+    },
+    "source": "USDA FDC 173904"
+  },
   "172675": {
     "id": "172675",
     "n": "Pan de barra",
@@ -193,6 +380,61 @@ const foods = {
     },
     "source": "USDA FDC 168878"
   },
+  "171955": {
+    "id": "171955",
+    "n": "Bacalao crudo",
+    "icon": "🐟",
+    "cat": "Carne y pescado",
+    "k": 82.0,
+    "u": {
+      "g": 1
+    },
+    "source": "USDA FDC 171955"
+  },
+  "173709": {
+    "id": "173709",
+    "n": "Atún al natural escurrido",
+    "icon": "🐟",
+    "cat": "Carne y pescado",
+    "k": 86.0,
+    "u": {
+      "g": 1
+    },
+    "source": "USDA FDC 173709"
+  },
+  "174217": {
+    "id": "174217",
+    "n": "Mejillones cocidos",
+    "icon": "🦪",
+    "cat": "Carne y pescado",
+    "k": 172.0,
+    "u": {
+      "g": 1
+    },
+    "source": "USDA FDC 174217"
+  },
+  "175139": {
+    "id": "175139",
+    "n": "Sardinas en aceite escurridas",
+    "icon": "🐟",
+    "cat": "Carne y pescado",
+    "k": 208.0,
+    "u": {
+      "g": 1
+    },
+    "source": "USDA FDC 175139"
+  },
+  "175180": {
+    "id": "175180",
+    "n": "Gambas cocidas",
+    "icon": "🦐",
+    "cat": "Carne y pescado",
+    "k": 99.0,
+    "u": {
+      "g": 1
+    },
+    "source": "USDA FDC 175180"
+  },
   "168282": {
     "id": "168282",
     "n": "Jamón serrano (aprox.)",
@@ -225,6 +467,39 @@ const foods = {
       "g": 1
     },
     "source": "USDA FDC 175167"
+  },
+  "170845": {
+    "id": "170845",
+    "n": "Mozzarella",
+    "icon": "🧀",
+    "cat": "Huevos y lácteos",
+    "k": 299.0,
+    "u": {
+      "g": 1
+    },
+    "source": "USDA FDC 170845"
+  },
+  "171247": {
+    "id": "171247",
+    "n": "Parmesano",
+    "icon": "🧀",
+    "cat": "Huevos y lácteos",
+    "k": 420.0,
+    "u": {
+      "g": 1
+    },
+    "source": "USDA FDC 171247"
+  },
+  "173420": {
+    "id": "173420",
+    "n": "Queso feta",
+    "icon": "🧀",
+    "cat": "Huevos y lácteos",
+    "k": 265.0,
+    "u": {
+      "g": 1
+    },
+    "source": "USDA FDC 173420"
   },
   "171287": {
     "id": "171287",
@@ -262,6 +537,17 @@ const foods = {
       "ml": 1.031
     },
     "source": "USDA FDC 171265"
+  },
+  "169640": {
+    "id": "169640",
+    "n": "Miel",
+    "icon": "🍯",
+    "cat": "Aceites y aliños",
+    "k": 304.0,
+    "u": {
+      "g": 1
+    },
+    "source": "USDA FDC 169640"
   },
   "171413": {
     "id": "171413",

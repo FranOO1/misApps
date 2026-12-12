@@ -23,3 +23,11 @@ Ejecuta python smoke.py con Playwright para Python y Chromium en /usr/bin/chromi
 - [USDA FoodData Central, SR Legacy](https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip), dominio público. Ejecuta python catalog.py RUTA_CSV con el directorio descomprimido. Nutriente 1008 por 100 g. Las medidas se basan en food_portion, con redondeos y conversión de fl oz estadounidense a 29,57 ml. La lata USDA corresponde a 356 g y la copa a 147 g. Jamón serrano usa como aproximación jamón curado americano magro FDC 168282.
 - [Open Food Facts](https://world.openfoodfacts.org/terms-of-use), datos ODbL y fotos CC BY-SA de sus colaboradores. Comprueba en la etiqueta la base de cálculo sugerida.
 - Quagga2 1.8.4, licencia en LICENSE-quagga. Fotografías ilustrativas generadas para la aplicación y miniaturas de ingredientes mediante emoji del sistema.
+
+## Versión 1.1
+
+Hoy muestra el último pesaje disponible, su diferencia respecto al inicio configurado o al primer pesaje, y la semana de la fecha elegida. El recetario incluye 7 originales y 25 familias mediterráneas con 4 variantes cada una. Los pesos de estas variantes son orientativos por persona y las fotos ilustran cada familia.
+
+En Precocinados se filtra localmente por nombre, marca y categoría. Al pulsar «Buscar más en Open Food Facts» se envía la consulta al servicio de búsqueda, limitada a platos preparados comercializados en España. Las fotos de productos se descargan cuando hay conexión. Revisa las kcal y si corresponden a 100 g, 100 ml o un envase antes de registrar.
+
+La base derivada assets/prepared.js se distribuye bajo [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), © colaboradores de Open Food Facts. Para actualizarla descarga las páginas 1 a 5 de https://search.openfoodfacts.org/search con q=countries:"en:spain" AND categories:"en:meals", langs=es, page_size=100, sort_by=-popularity_key y fields=code,product_name,product_name_es,brands,nutriments,image_front_small_url,categories. Ejecuta python prepared.py con las rutas de los JSON en orden.

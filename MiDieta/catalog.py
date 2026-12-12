@@ -12,27 +12,53 @@ Verduras
 170393 🥕 Zanahoria
 170026 🥔 Patata cruda
 168462 🥬 Espinacas crudas
+168448 🎃 Calabaza cruda
+169228 🍆 Berenjena
+169247 🥬 Lechuga romana
+169251 🍄 Champiñón
+169291 🥒 Calabacín
+170108 🫑 Pimiento rojo
+170379 🥦 Brócoli
+170419 🫛 Guisantes crudos
 Fruta
+167746 🍋 Limón
+167762 🍓 Fresa
+169094 🫒 Aceitunas negras
+170187 🌰 Nueces
+170567 🌰 Almendras
 171705 🥑 Aguacate
 173944 🍌 Plátano|unidad=118
 Legumbres
+175203 🫘 Alubias blancas cocidas
 172420 🫘 Lentejas secas
 172421 🫘 Lentejas cocidas|taza=198
 173756 🫘 Garbanzos secos
 173757 🫘 Garbanzos cocidos|taza=164
 Pan y cereales
+168917 🌾 Quinoa cocida
+169737 🍝 Pasta cocida
+173904 🌾 Avena en copos
 172675 🥖 Pan de barra
 168877 🍚 Arroz crudo
 168878 🍚 Arroz cocido|taza=158
 Carne y pescado
+171955 🐟 Bacalao crudo
+173709 🐟 Atún al natural escurrido
+174217 🦪 Mejillones cocidos
+175139 🐟 Sardinas en aceite escurridas
+175180 🦐 Gambas cocidas
 168282 🥩 Jamón serrano (aprox.)
 171477 🍗 Pechuga de pollo asada
 175167 🐟 Salmón crudo
 Huevos y lácteos
+170845 🧀 Mozzarella
+171247 🧀 Parmesano
+173420 🧀 Queso feta
 171287 🥚 Huevo crudo|unidad=50
 171284 🥛 Yogur natural|taza=245
 171265 🥛 Leche entera|taza=244,ml=1.031
 Aceites y aliños
+169640 🍯 Miel
 171413 🫒 Aceite de oliva|cucharada=13.5,cucharadita=4.5,taza=216,ml=0.913
 172240 🍾 Vinagre de vino|cucharada=14.9,cucharadita=5,taza=239
 Bebidas
