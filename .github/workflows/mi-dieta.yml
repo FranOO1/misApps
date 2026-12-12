@@ -18,7 +18,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          persist-credentials: false
+          persist-credentials: true
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -38,6 +38,4 @@ jobs:
           sed -i -E "s/versionCode=\"[0-9]+\"/versionCode=\"$((3+GITHUB_RUN_NUMBER))\"/" AndroidManifest.xml
           bash build.sh
       - name: Publicar versión verificada
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: bash publish.sh

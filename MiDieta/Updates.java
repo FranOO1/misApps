@@ -14,7 +14,7 @@ import java.util.Arrays;
 import org.json.JSONObject;
 
 public final class Updates {
-    private static final String BASE="https://github.com/FranOO1/misApps/releases/download/midieta-stable/";
+    private static final String BASE="https://raw.githubusercontent.com/FranOO1/misApps/midieta-stable/";
     private final Activity host;
     private boolean busy,waiting;
 
