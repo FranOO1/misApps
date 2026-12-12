@@ -8,6 +8,11 @@ public class Main extends Activity {
     static final String HOME = "https://appassets.androidplatform.net/";
     WebView web;
     Updates updates;
+    Backup backup;
+    protected void onActivityResult(int request,int status,android.content.Intent data){
+        super.onActivityResult(request,status,data);
+        backup.result(request,status,data);
+    }
     protected void onResume(){super.onResume();if(updates!=null)updates.resume();}
     PermissionRequest pending;
     public void onCreate(Bundle state) {
@@ -20,7 +25,7 @@ public class Main extends Activity {
         settings.setJavaScriptEnabled(true);
         settings.setAllowFileAccess(false);
         settings.setAllowContentAccess(false);
-        settings.setUserAgentString(settings.getUserAgentString()+" MiDieta/1.3 (github.com/FranOO1/misApps)");
+        settings.setUserAgentString(settings.getUserAgentString()+" MiDieta/2.0 (github.com/FranOO1/misApps)");
         web.setWebViewClient(new WebViewClient(){
             public boolean shouldOverrideUrlLoading(WebView w, WebResourceRequest r){ return true; }
             public WebResourceResponse shouldInterceptRequest(WebView w, WebResourceRequest r){
@@ -40,6 +45,8 @@ public class Main extends Activity {
             }
             public void onPermissionRequestCanceled(PermissionRequest p){if(p==pending)pending=null;}
         });
+        backup=new Backup(this);
+        web.addJavascriptInterface(backup,"Files");
         updates = new Updates(this);
         web.addJavascriptInterface(updates,"AppUpdates");
         updates.check(false);

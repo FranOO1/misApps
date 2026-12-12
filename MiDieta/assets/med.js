@@ -14,7 +14,7 @@ const ids = {
   garbanzo: 173757,
   pan: 172675,
   arroz: 168878,
-  jamon: 168282,
+  jamon: spanishIds["jamón serrano"],
   pollo: 171477,
   salmon: 175167,
   huevo: 171287,

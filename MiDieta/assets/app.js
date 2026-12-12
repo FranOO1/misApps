@@ -16,9 +16,9 @@ function save() {
 const copy = (x) => JSON.parse(JSON.stringify(x)),
   esc = (x) =>
     String(x ?? "")
-      .replaceAll("&", "&amp;")
-      .replaceAll("<", "&lt;")
-      .replaceAll('"', "&quot;");
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/"/g, "&quot;");
 const num = (x) => Number(String(x).replace(",", ".")),
   fmt = (x) => x.toLocaleString("de-DE", { maximumFractionDigits: 2 }),
   cal = (x) => fmt(Math.round(x)) + " kcal";
@@ -91,6 +91,18 @@ function select(arr, v, cb) {
   );
 }
 function photo(i, c = "") {
+  if (i >= 50) {
+    i -= 50;
+    return (
+      '<div class="photo casa ' +
+      c +
+      '" style="background-position:' +
+      ((i % 4) * 100) / 3 +
+      "% " +
+      (Math.floor(i / 4) * 100) / 3 +
+      '%"></div>'
+    );
+  }
   if (i >= 34) {
     i -= 34;
     return (
@@ -129,8 +141,12 @@ function thumb(x) {
   return x.pic != null
     ? photo(x.pic, "thumb")
     : x.img
-      ? '<img loading="lazy" alt="🏷️" src="' + esc(x.img) + '">'
-      : '<span class="thumb">' + (x.icon || "🏷️") + "</span>";
+      ? '<span class="thumb pack">' +
+        esc(x.icon || "🏷️") +
+        '<img loading="lazy" alt="" onerror="this.remove()" src="' +
+        esc(x.img) +
+        '"></span>'
+      : '<span class="thumb">' + esc(x.icon || "🏷️") + "</span>";
 }
 function item(x, info, f, end = "›") {
   return btn(
@@ -148,8 +164,8 @@ function item(x, info, f, end = "›") {
 function render() {
   stopCamera();
   events = [];
-  stack.at(-1)();
-  scrollTo(0, 0);
+  stack[stack.length - 1]();
+  main.scrollTop = 0;
 }
 function go(fn) {
   stack.push(fn);
@@ -218,8 +234,17 @@ function settings() {
             btn("Buscar actualizaciones", () => AppUpdates.check(true))
           : "") +
         h("Tus datos") +
+        (window.Files
+          ? row(
+              btn("Exportar copia", exportBackup),
+              btn("Importar copia", () => Files.importData()),
+            ) +
+            sub(
+              "El archivo incluye tu diario y peso sin cifrar. Guárdalo en un lugar privado.",
+            )
+          : "") +
         sub(
-          "Solo en este dispositivo. Desinstalar borra el diario. Valores orientativos de USDA FoodData Central y Open Food Facts (ODbL, fotos CC BY-SA).",
+          "Solo en este dispositivo. Desinstalar borra el diario. Valores orientativos de USDA FoodData Central, CoFID 2021 (OGL v3) y Open Food Facts (ODbL, fotos CC BY-SA).",
         ),
       primary("Guardar ajustes", () => {
         let data = {};
@@ -307,9 +332,27 @@ function today() {
     primary("＋ Añadir comida", add),
   );
 }
-function shortcuts(a) {
+function shortcuts(a, quick = false) {
   return a
-    .map((x) => item(x, desc(x) + " · " + cal(x.kcal), () => portion(copy(x))))
+    .map((x) => {
+      const button = item(x, desc(x) + " · " + cal(x.kcal), () =>
+        portion(copy(x)),
+      );
+      if (!quick) return button;
+      return row(
+        '<div class="grow">' + button + "</div>",
+        btn("Añadir", () => {
+          if (!db.days[day]) db.days[day] = [];
+          db.days[day].push(copy(x));
+          db.recent = [copy(x), ...db.recent.filter((y) => y.n !== x.n)].slice(
+            0,
+            12,
+          );
+          save();
+          root(0);
+        }),
+      );
+    })
     .join("");
 }
 function add() {
@@ -317,7 +360,8 @@ function add() {
     page(
       "Añadir comida",
       h("Favoritos") +
-        (shortcuts(db.fav) || sub("Guarda una cantidad con ☆ al registrar.")) +
+        (shortcuts(db.fav, true) ||
+          sub("Guarda una cantidad con ☆ al registrar.")) +
         h("Recientes") +
         (shortcuts(db.recent.slice(0, 4)) ||
           sub("Aquí aparecerán tus últimas comidas.")) +
@@ -341,15 +385,16 @@ const desc = (x) =>
   esc(x.unit) +
   (x.extra?.length ? " + " + x.extra.map((y) => esc(y.n)).join(", ") : "");
 function units(x) {
-  return { ...(x.u.g ? db.units[x.id] : {}), ...x.u };
+  return { ...(db.units[x.id] || {}), ...x.u };
 }
 function energy(x) {
   return (x.q * units(x)[x.unit] * x.k) / 100 + sum(x.extra || []);
 }
 function amount(x, update) {
   let u = units(x);
-  x.unit ??= x.cat === "Bebidas" && x.u.ml ? "ml" : Object.keys(u)[0];
-  x.q ??= x.unit === "g" || x.unit === "ml" ? 100 : 1;
+  if (x.unit == null)
+    x.unit = x.cat === "Bebidas" && x.u.ml ? "ml" : Object.keys(u)[0];
+  if (x.q == null) x.q = x.unit === "g" || x.unit === "ml" ? 100 : 1;
   return (
     row(
       field("Cantidad", "q", x.q, "decimal", (v) => {
@@ -358,12 +403,26 @@ function amount(x, update) {
       }),
       "<label>Medida" +
         select(Object.keys(u), x.unit, (v) => {
+          if (
+            x.unit === "envase" &&
+            v !== "envase" &&
+            x.u.envase &&
+            x.q === 1
+          ) {
+            x.q = x.u.envase;
+            $("q").value = x.q;
+          } else if (v === "envase") {
+            x.q = 1;
+            $("q").value = 1;
+          }
           x.unit = v;
           update();
         }) +
         "</label>",
     ) +
-    (x.u.ml && !x.parts && !["Aceites y aliños"].includes(x.cat)
+    (x.u.ml &&
+    !x.parts &&
+    !["Aceites y aliños", "Aceites y grasas"].includes(x.cat)
       ? '<div class="chips">' +
         (/café/i.test(x.n) ? [30, 60, 150, 200] : [150, 200, 250, 330, 500])
           .map((v) =>
@@ -376,7 +435,7 @@ function amount(x, update) {
           .join("") +
         "</div>"
       : "") +
-    (x.u.g && !x.parts
+    ((x.u.g || x.u.ml) && !x.parts
       ? btn("＋ Guardar otra medida", () => measure(x), "plain")
       : "")
   );
@@ -386,13 +445,13 @@ function measure(x) {
     page(
       "Mi medida",
       field("Nombre de la medida", "measure", "", "text") +
-        field("Peso en gramos", "grams"),
+        field(x.u.g ? "Peso en gramos" : "Volumen en ml", "grams"),
       primary("Guardar medida", () => {
         let n = $("measure").value.trim(),
           g = num($("grams").value);
         if (!n || n in units(x) || !(g > 0 && g < 100000))
           return alert("Usa otro nombre y un peso válido");
-        (db.units[x.id] ??= {})[n] = g;
+        (db.units[x.id] || (db.units[x.id] = {}))[n] = g;
         x.unit = n;
         x.q = 1;
         save();
@@ -406,7 +465,7 @@ function valid(x) {
 }
 function portion(x, index) {
   let editing = index != null;
-  x.extra ??= [];
+  if (!x.extra) x.extra = [];
   function update() {
     let star = $("star");
     if (star)
@@ -425,7 +484,7 @@ function portion(x, index) {
     return true;
   }
   function key(y) {
-    return JSON.stringify([y.n, y.q, y.unit, y.k, y.extra]);
+    return JSON.stringify([y.n, y.q, y.unit, y.k, y.extra, y.parts]);
   }
   function quick(q) {
     x.q = q;
@@ -438,6 +497,7 @@ function portion(x, index) {
       x.n,
       row(thumb(x), '<div class="big" id="energy"></div>') +
         sub(pretty(day) + " · " + esc(x.source || "Receta")) +
+        provenance(x) +
         (x.parts
           ? row(
               btn("½ ración", () => quick(0.5), "grow"),
@@ -446,7 +506,30 @@ function portion(x, index) {
           : "") +
         controls +
         (x.parts
-          ? h("Solo en mi plato") +
+          ? h("Ajustar mi plato") +
+            sub(
+              "Los extras se suman enteros. Quitar un ingrediente solo afecta a este plato.",
+            ) +
+            '<details class="info"><summary>Ingredientes de mi porción</summary>' +
+            x.parts
+              .map((y, i) =>
+                row(
+                  '<span class="grow">' + esc(y.n) + "</span>",
+                  btn(
+                    "Quitar",
+                    () => {
+                      if (x.parts.length <= 1)
+                        return alert("Conserva al menos un ingrediente.");
+                      x.parts.splice(i, 1);
+                      x.k = (batch(x) * 100) / x.count;
+                      render();
+                    },
+                    "plain",
+                  ),
+                ),
+              )
+              .join("") +
+            "</details>" +
             x.extra
               .map((y, i) =>
                 item(
@@ -460,6 +543,20 @@ function portion(x, index) {
                 ),
               )
               .join("") +
+            btn(
+              "Guardar plato como receta",
+              () => {
+                if (!valid(x)) return alert("Revisa la cantidad");
+                let ratio = (x.q * units(x)[x.unit]) / x.count;
+                const parts = x.parts.map((y) => ({
+                  ...copy(y),
+                  q: y.q * ratio,
+                }));
+                for (const y of x.extra) parts.push(copy(y));
+                edit({ n: x.n + " · mi plato", count: 1, pic: x.pic, parts });
+              },
+              "plain",
+            ) +
             btn("＋ Extra sin repartir", () =>
               picker((y) => {
                 x.extra.push(y);
@@ -492,7 +589,7 @@ function portion(x, index) {
         editing ? "Guardar cambios" : "Registrar · " + pretty(day),
         () => {
           if (!store()) return;
-          let list = (db.days[day] ??= []);
+          let list = db.days[day] || (db.days[day] = []);
           list[index ?? list.length] = copy(x);
           db.recent = [
             copy(x),
@@ -506,6 +603,24 @@ function portion(x, index) {
     update();
   });
 }
+function provenance(x) {
+  if (!x.original) return "";
+  return (
+    '<details class="info"><summary>Fuente y medidas</summary>' +
+    esc(x.original) +
+    sub(esc(x.source)) +
+    (x.u.g
+      ? sub("Gramos de parte comestible salvo indicación contraria.")
+      : "") +
+    Object.entries(units(x))
+      .slice(1)
+      .map(([m, w]) =>
+        sub("1 " + esc(m) + " ≈ " + fmt(w) + (x.u.g ? " g" : " ml")),
+      )
+      .join("") +
+    "</details>"
+  );
+}
 function matchesText(text, q) {
   const clean = (s) => normText(s).replace(/[^a-z0-9]/g, "");
   return q
@@ -517,24 +632,25 @@ function picker(done, chooseAmount = false, drinks = false) {
   let cat = drinks ? "Bebidas" : "Todas",
     query = "",
     take = 24;
-  const all = [...Object.values(foods), ...Object.values(db.products)];
+  const all = catalogList(db);
+  let subgroup = "Todas";
+  const cats = [
+    "Todas",
+    ...new Set(all.map((x) => x.cat).sort((a, b) => a.localeCompare(b, "es"))),
+  ];
   function refresh() {
     take = 24;
     list();
   }
+  let baseEvents = 0;
   function list() {
+    if (!baseEvents) baseEvents = events.length;
+    events.length = baseEvents;
     const beverages = cat === "Bebidas";
-    const options = all.filter(
-      (x) =>
-        (cat === "Todas" ||
-          x.cat === cat ||
-          (beverages && x.u.ml && x.cat !== "Aceites y aliños")) &&
-        matchesText(x.n + " " + x.cat, query),
-    );
-    if (beverages)
-      options.sort(
-        (a, b) => Number(b.cat === "Bebidas") - Number(a.cat === "Bebidas"),
-      );
+    const indexed = searchIndex(all, query, cat, subgroup);
+    const options = indexed
+      .slice(0, take)
+      .map(({ id }) => db.products[id] || foodById(id));
     const mixed =
       drinks && beverages
         ? defaults.filter((r) => r.cat === "Bebidas" && matchesText(r.n, query))
@@ -554,15 +670,23 @@ function picker(done, chooseAmount = false, drinks = false) {
       ...options.slice(4),
       ...brands,
     ];
+    const size = indexed.length + mixed.length + brands.length;
     $("results").innerHTML =
-      btn(
-        "Buscar en Open Food Facts",
-        () => online(1, query, beverages ? "Bebidas" : "Todas", productRow),
-        "plain",
+      row(
+        btn(
+          "＋ Crear ingrediente",
+          () => manual({ n: query }, useProduct),
+          "plain",
+        ),
+        btn(
+          "Buscar en Open Food Facts",
+          () => online(1, query, beverages ? "Bebidas" : "Todas", productRow),
+          "plain",
+        ),
       ) +
       '<section id="online"></section>' +
-      (listItems.length
-        ? sub(listItems.length + " resultados")
+      (size
+        ? sub(size + " resultados · parte comestible")
         : sub("Sin coincidencias locales")) +
       listItems
         .slice(0, take)
@@ -574,13 +698,15 @@ function picker(done, chooseAmount = false, drinks = false) {
               : item(
                   x,
                   (x.basis
-                    ? cal(x.value) + " / " + x.basis
+                    ? cal(x.value) + " / " + esc(x.basis)
                     : cal(x.k * (x.u.ml || 1)) +
                       " / 100 " +
                       (x.u.ml ? "ml" : Object.keys(x.u)[0])) +
                     " · " +
                     esc(x.source),
                   () => {
+                    if (x.alias)
+                      return manual(db.products[x.id] || x, useProduct);
                     stack.pop();
                     let y = copy(x);
                     if (!chooseAmount) return done(y);
@@ -589,7 +715,7 @@ function picker(done, chooseAmount = false, drinks = false) {
                 ),
         )
         .join("") +
-      (listItems.length > take
+      (size > take
         ? btn(
             "Ver más",
             () => {
@@ -619,21 +745,23 @@ function picker(done, chooseAmount = false, drinks = false) {
       update();
     });
   }
+  function useProduct(y) {
+    stack.pop();
+    stack.pop();
+    if (!chooseAmount) return done(y);
+    pickExtra(y);
+  }
   function productRow(x) {
     return item(
       x,
-      (x.value != null ? cal(x.value) + " / " + x.basis : "Revisar etiqueta") +
-        " · Open Food Facts",
-      () =>
-        manual(db.products[x.id] || x, (y) => {
-          stack.pop();
-          stack.pop();
-          if (!chooseAmount) return done(y);
-          pickExtra(y);
-        }),
+      (x.value != null
+        ? cal(x.value) + " / " + esc(x.basis)
+        : "Revisar etiqueta") + " · Open Food Facts",
+      () => manual(db.products[x.id] || x, useProduct),
     );
   }
   go(() => {
+    baseEvents = 0;
     page(
       drinks ? "Bebidas" : "Ingredientes",
       field(
@@ -646,10 +774,33 @@ function picker(done, chooseAmount = false, drinks = false) {
           refresh();
         },
       ) +
-        select(["Todas", ...new Set(all.map((x) => x.cat))], cat, (v) => {
-          cat = v;
-          refresh();
-        }) +
+        row(
+          "<label>Categoría" +
+            select(cats, cat, (v) => {
+              cat = v;
+              subgroup = "Todas";
+              take = 24;
+              render();
+            }) +
+            "</label>",
+          "<label>Tipo o estado" +
+            select(
+              [
+                "Todas",
+                ...new Set(
+                  all
+                    .filter((x) => cat === "Todas" || x.cat === cat)
+                    .map((x) => x.sub),
+                ),
+              ],
+              subgroup,
+              (v) => {
+                subgroup = v;
+                refresh();
+              },
+            ) +
+            "</label>",
+        ) +
         (drinks
           ? '<div class="chips">' +
             [
@@ -753,7 +904,7 @@ const defaults = [
     1,
     [
       [172675, 100],
-      [168282, 50],
+      [spanishIds["jamón serrano"], 50],
       [170457, 40],
       [171413, 5],
     ],
@@ -781,6 +932,7 @@ function dish(r) {
 for (let variant = 0; variant < 4; variant++) {
   defaults.push(...mediterranean.filter((_, index) => index % 4 === variant));
 }
+defaults.push(...additions);
 const normText = (s) =>
   s
     .toLowerCase()
@@ -795,7 +947,7 @@ const groups = [
   "Legumbres",
   "Otros",
 ];
-function packaged(code, [name, brand, value, img, group]) {
+function packaged(code, [name, brand, value, img, group, quantity]) {
   let n = name + (brand ? " · " + brand : "");
   let i = [
     /pizza/,
@@ -808,6 +960,7 @@ function packaged(code, [name, brand, value, img, group]) {
   return {
     id: "p" + code,
     n,
+    quantity,
     cat: group || groups[i] || "Otros",
     value,
     basis: group === "Bebidas" ? "100 ml" : "100 g",
@@ -856,11 +1009,11 @@ async function online(pageNumber, query, category, result) {
       page_size: 16,
       page: pageNumber,
       fields:
-        "code,product_name,product_name_es,brands,nutriments,image_front_small_url,categories",
+        "code,product_name,product_name_es,brands,nutriments,image_front_small_url,categories,quantity",
     });
     const res = await fetch(
       "https://search.openfoodfacts.org/search?" + params,
-      { signal: AbortSignal.timeout(12000) },
+      { signal: requestTimeout(12000) },
     );
     const data = await res.json();
     if (!box.isConnected) return;
@@ -875,6 +1028,7 @@ async function online(pageNumber, query, category, result) {
           x.nutriments?.["energy-kcal_100g"],
           x.image_front_small_url,
           x.categories?.includes("en:beverages") ? "Bebidas" : null,
+          x.quantity,
         ]),
       );
     box.innerHTML =
@@ -910,7 +1064,7 @@ function recipes() {
     if (packed)
       return item(
         x,
-        (x.value != null ? cal(x.value) + " / " + x.basis + "* · " : "") +
+        (x.value != null ? cal(x.value) + " / " + esc(x.basis) + "* · " : "") +
           esc(x.cat),
         () => manual(db.products[x.id] || x),
       );
@@ -1088,7 +1242,11 @@ function edit(r) {
       r.parts[i] = {
         ...x,
         q: x.u.envase ? 1 : 100,
-        unit: x.cat === "Bebidas" && x.u.ml ? "ml" : Object.keys(x.u)[0],
+        unit: x.u.envase
+          ? "envase"
+          : x.cat === "Bebidas" && x.u.ml
+            ? "ml"
+            : Object.keys(x.u)[0],
       };
       render();
     });
@@ -1115,7 +1273,7 @@ function edit(r) {
           update();
         }) +
         row(
-          field("Raciones", "count", r.count, "decimal", (v) => {
+          field("Raciones o piezas", "count", r.count, "decimal", (v) => {
             r.count = num(v);
             update();
           }),
@@ -1130,6 +1288,9 @@ function edit(r) {
             },
           ),
         ) +
+        sub(
+          "Para una pieza, registra 1 ración. El peso cocinado corresponde a todo el lote.",
+        ) +
         h("Ingredientes") +
         r.parts
           .map(
@@ -1140,6 +1301,7 @@ function edit(r) {
                 '<strong class="grow">' +
                   esc(x.n) +
                   sub('<span id="k' + i + '"></span>') +
+                  provenance(x) +
                   "</strong>",
                 btn(
                   "Quitar",
@@ -1164,7 +1326,9 @@ function edit(r) {
               ) +
               row(
                 btn("Sustituir", () => choose(i), "plain"),
-                x.u.g ? btn("＋ Medida", () => measure(x), "plain") : "",
+                x.u.g || x.u.ml
+                  ? btn("＋ Medida", () => measure(x), "plain")
+                  : "",
               ) +
               "</section>",
           )
@@ -1174,7 +1338,7 @@ function edit(r) {
       row(
         btn("Guardar receta", () => commit(false), "grow"),
         btn(
-          "Usar en mi plato",
+          "Ajustar mi plato",
           () => (check() ? portion(dish(r)) : alert("Revisa la receta")),
           "primary grow",
         ),
@@ -1190,10 +1354,19 @@ function manual(p = null, onSave = (x) => portion(x)) {
       p ? "Producto envasado" : "Entrada manual",
       (p?.img ? thumb(p) : "") +
         sub(esc(p?.source || "Datos de la etiqueta")) +
+        (p?.quantity ? sub("Formato indicado · " + esc(p.quantity)) : "") +
         field("Nombre", "name", p?.n, "text") +
         field("Calorías · kcal", "k", p?.value) +
         (p
-          ? select(["100 g", "100 ml", "envase"], basis, (v) => (basis = v))
+          ? select(["100 g", "100 ml", "envase"], basis, (v) => {
+              basis = v;
+              $("pack").value = "";
+            }) +
+            field(
+              "Confirma el tamaño de un envase en g o ml (opcional)",
+              "pack",
+              p.u?.envase && basis !== "envase" ? p.u.envase : "",
+            )
           : sub("Total de una ración")),
       primary(p ? "Guardar producto y continuar" : "Continuar", () => {
         let n = $("name").value.trim(),
@@ -1215,6 +1388,16 @@ function manual(p = null, onSave = (x) => portion(x)) {
             u: { [unit]: 1 },
           };
         if (p) {
+          x.quantity = p.quantity;
+          x.original = p.original || p.n || n;
+          if (basis !== "envase" && $("pack").value.trim()) {
+            let size = num($("pack").value);
+            if (!(size > 0 && size < 100000))
+              return alert("Comprueba el tamaño del envase");
+            x.u.envase = size;
+            x.unit = "envase";
+            x.q = 1;
+          }
           if (db.products[id]?.basis !== basis) delete db.units[id];
           db.products[id] = copy(x);
           save();
@@ -1238,24 +1421,28 @@ function products() {
     stopCamera();
     if (!/^\d{8,14}$/.test(code)) return alert("Comprueba el código de barras");
     let id = "p" + code,
-      screen = stack.at(-1),
+      screen = stack[stack.length - 1],
       msg = $("status");
-    if (db.products[id]) return manual(db.products[id]);
+    if (db.products[id] || foods[id])
+      return manual(db.products[id] || foods[id]);
     msg.textContent = "Consultando Open Food Facts…";
     let p = { id };
     try {
       let res = await fetch(
         "https://world.openfoodfacts.org/api/v2/product/" +
           code +
-          ".json?fields=product_name_es,product_name,nutriments,image_front_small_url,product_quantity_unit",
-        { signal: AbortSignal.timeout(8500) },
+          ".json?fields=product_name_es,product_name,nutriments,image_front_small_url,product_quantity_unit,brands,quantity",
+        { signal: requestTimeout(8500) },
       );
       let a = (await res.json()).product;
       if (a) {
         let img = a.image_front_small_url;
         p = {
           id,
-          n: a.product_name_es || a.product_name,
+          n: [a.product_name_es || a.product_name, a.brands]
+            .filter(Boolean)
+            .join(" · "),
+          quantity: a.quantity,
           value: a.nutriments?.["energy-kcal_100g"],
           basis: a.product_quantity_unit === "ml" ? "100 ml" : "100 g",
           img: /^https:\/\/images\.openfoodfacts\.org\//.test(img) ? img : null,
@@ -1265,7 +1452,7 @@ function products() {
     } catch {
       p.source = "No se pudo consultar. Introduce los datos de la etiqueta.";
     }
-    if (screen === stack.at(-1)) manual(p);
+    if (screen === stack[stack.length - 1]) manual(p);
   }
   function scan() {
     let target = $("scanner"),
@@ -1309,7 +1496,10 @@ function products() {
     page(
       "Productos",
       '<div id="scanner"></div>' +
-        btn("Usar cámara", scan) +
+        row(
+          btn("Usar cámara", scan),
+          btn("Buscar por nombre", () => browse(true)),
+        ) +
         field(
           "Código de barras",
           "code",
@@ -1327,7 +1517,7 @@ function products() {
           .map((x) =>
             row(
               '<div class="grow">' +
-                item(x, cal(x.value) + " / " + x.basis, () =>
+                item(x, cal(x.value) + " / " + esc(x.basis), () =>
                   portion(copy(x)),
                 ) +
                 "</div>",
@@ -1347,11 +1537,13 @@ function graph(dates) {
     lo = Math.min(...a),
     hi = Math.max(...a),
     start = Date.parse(dates[0]),
-    end = Date.parse(dates.at(-1));
+    end = Date.parse(dates[dates.length - 1]);
   const X = (d) => 10 + (290 * (Date.parse(d) - start)) / (end - start),
     Y = (y) => 110 - (96 * (y - lo)) / (hi - lo || 1);
   let groups = {};
-  dates.forEach((d, i) => (groups[monday(d)] ??= []).push(i));
+  dates.forEach((d, i) =>
+    (groups[monday(d)] || (groups[monday(d)] = [])).push(i),
+  );
   let avg = (g) => g.reduce((s, i) => s + a[i], 0) / g.length;
   let points = Object.values(groups).map(
     (g) => g.reduce((s, i) => s + X(dates[i]), 0) / g.length + "," + Y(avg(g)),
@@ -1371,7 +1563,7 @@ function graph(dates) {
       )
       .join("") +
     "</svg>" +
-    row(sub(pretty(dates[0])), sub(pretty(dates.at(-1)))) +
+    row(sub(pretty(dates[0])), sub(pretty(dates[dates.length - 1]))) +
     sub(
       "● Pesajes · " +
         fmt(lo) +
@@ -1397,7 +1589,7 @@ function weekStats(d) {
 }
 function weightStats() {
   let dates = Object.keys(db.weights).sort(),
-    last = db.weights[dates.at(-1)];
+    last = db.weights[dates[dates.length - 1]];
   return { dates, last, delta: last - (db.start || db.weights[dates[0]]) };
 }
 function preview() {
@@ -1407,7 +1599,9 @@ function preview() {
     btn(
       row(
         "<span>" +
-          sub(last ? "Último peso · " + pretty(dates.at(-1)) : "Peso") +
+          sub(
+            last ? "Último peso · " + pretty(dates[dates.length - 1]) : "Peso",
+          ) +
           "<strong>" +
           (last ? fmt(last) + " kg" : "Registrar peso") +
           "</strong></span>",
@@ -1467,6 +1661,7 @@ function bars(anchor, compact = false) {
     "</div>"
   );
 }
+let fourWeeks = false;
 function progress() {
   const { m, days, n, s } = weekStats(weekDay),
     { dates, last, delta } = weightStats();
@@ -1502,7 +1697,7 @@ function progress() {
         ? '<span class="big">' +
           fmt(last) +
           "</span> kg" +
-          sub(pretty(dates.at(-1))) +
+          sub(pretty(dates[dates.length - 1])) +
           "<p>" +
           (delta > 0 ? "+" : "") +
           fmt(delta) +
@@ -1516,8 +1711,33 @@ function progress() {
               )
             : "") +
           "</p>" +
-          graph(dates) +
+          sub(
+            "Desde el primer pesaje: " +
+              (last > db.weights[dates[0]] ? "+" : "") +
+              fmt(last - db.weights[dates[0]]) +
+              " kg",
+          ) +
+          row(
+            btn(
+              "4 semanas",
+              () => {
+                fourWeeks = true;
+                render();
+              },
+              fourWeeks ? "active grow" : "grow",
+            ),
+            btn(
+              "Historial",
+              () => {
+                fourWeeks = false;
+                render();
+              },
+              fourWeeks ? "grow" : "active grow",
+            ),
+          ) +
+          graph(dates.filter((d) => !fourWeeks || d >= shift(date(), -27))) +
           dates
+            .filter((d) => !fourWeeks || d >= shift(date(), -27))
             .reverse()
             .map((d) =>
               item(
@@ -1564,3 +1784,9 @@ document.addEventListener("visibilitychange", () => {
     if (stack.length === 1) render();
   }
 });
+
+function requestTimeout(ms) {
+  const c = new AbortController();
+  setTimeout(() => c.abort(), ms);
+  return c.signal;
+}
