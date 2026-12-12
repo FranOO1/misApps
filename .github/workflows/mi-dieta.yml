@@ -35,7 +35,7 @@ jobs:
           trap 'rm -f "$KEYSTORE"' EXIT
           printf '%s' "$SIGNING_KEY" | base64 --decode > "$KEYSTORE"
           unset SIGNING_KEY
-          sed -i -E "s/versionCode=\"[0-9]+\"/versionCode=\"$((3+GITHUB_RUN_NUMBER))\"/" AndroidManifest.xml
+          sed -i -E "s/versionCode=\"[0-9]+\"/versionCode=\"$((4+GITHUB_RUN_NUMBER))\"/" AndroidManifest.xml
           bash build.sh
       - name: Publicar versión verificada
         run: bash publish.sh

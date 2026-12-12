@@ -16,14 +16,22 @@ import org.json.JSONObject;
 public final class Updates {
     private static final String BASE="https://raw.githubusercontent.com/FranOO1/misApps/midieta-stable/";
     private final Activity host;
-    private boolean busy,waiting;
+    private boolean busy,waiting,showResult;
+    private long checkedAt;
+
+    @JavascriptInterface public String version(){
+        try{
+            PackageInfo p=host.getPackageManager().getPackageInfo(host.getPackageName(),0);
+            return p.versionName+" ("+p.versionCode+")";
+        }catch(PackageManager.NameNotFoundException e){return "—";}
+    }
 
     Updates(Activity host){this.host=host;}
     private void notice(String text){Toast.makeText(host,text,Toast.LENGTH_LONG).show();}
     private boolean alive(){return !host.isFinishing()&&!host.isDestroyed();}
 
     private static void fetch(String name,OutputStream out,int limit) throws IOException {
-        HttpURLConnection conn=(HttpURLConnection)new URL(BASE+name).openConnection();
+        HttpURLConnection conn=(HttpURLConnection)URI.create(BASE+name+"?v="+System.currentTimeMillis()).toURL().openConnection();
         conn.setConnectTimeout(10000);
         conn.setReadTimeout(20000);
         conn.setUseCaches(false);
@@ -39,7 +47,16 @@ public final class Updates {
 
     @JavascriptInterface public void check(boolean manual){
         host.runOnUiThread(()->{
-            if(busy||!alive())return;
+            if(!alive())return;
+            if(busy){
+                if(manual){
+                    showResult=true;
+                    notice("Actualización en curso…");
+                }
+                return;
+            }
+            checkedAt=android.os.SystemClock.elapsedRealtime();
+            showResult=manual;
             busy=true;
             if(manual)notice("Buscando actualizaciones…");
             new Thread(()->{
@@ -54,7 +71,7 @@ public final class Updates {
                         busy=false;
                         if(!alive())return;
                         if(code<=installed){
-                            if(manual)notice("Mi Dieta está al día");
+                            if(showResult)notice("Mi Dieta "+version()+" está al día");
                             return;
                         }
                         new AlertDialog.Builder(host).setTitle("Nueva versión de Mi Dieta")
@@ -65,7 +82,7 @@ public final class Updates {
                 }catch(Exception e){
                     host.runOnUiThread(()->{
                         busy=false;
-                        if(manual&&alive())notice("No se pudo consultar la versión. Inténtalo más tarde.");
+                        if(showResult&&alive())notice("No se pudo consultar GitHub. Comprueba la conexión e inténtalo de nuevo.");
                     });
                 }
             }).start();
@@ -77,7 +94,7 @@ public final class Updates {
         busy=true;
         notice("Descargando Mi Dieta…");
         new Thread(()->{
-            File partial=new File(host.getCacheDir(),"pending.apk");
+            File partial=new File(host.getCacheDir(),"pending-update.apk");
             try{
                 MessageDigest digest=MessageDigest.getInstance("SHA-256");
                 try(OutputStream out=new java.security.DigestOutputStream(new FileOutputStream(partial),digest)){
@@ -104,7 +121,10 @@ public final class Updates {
     }
 
     void resume(){
-        if(!waiting)return;
+        if(!waiting){
+            if(android.os.SystemClock.elapsedRealtime()-checkedAt>=900000)check(false);
+            return;
+        }
         waiting=false;
         if(host.getPackageManager().canRequestPackageInstalls())install();
         else notice("Instalación cancelada. Puedes repetirla en Ajustes.");

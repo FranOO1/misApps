@@ -200,7 +200,11 @@ function settings() {
         field("Objetivo diario · kcal", "goal", db.goal) +
         field("Peso inicial · kg", "start", db.start) +
         field("Objetivo de peso · kg", "target", db.target) +
-        (window.AppUpdates ? btn("Buscar actualizaciones", () => AppUpdates.check(true)) : "") +
+        (window.AppUpdates
+          ? h("Actualizaciones") +
+            sub("Versión instalada · " + esc(AppUpdates.version())) +
+            btn("Buscar actualizaciones", () => AppUpdates.check(true))
+          : "") +
         h("Tus datos") +
         sub(
           "Solo en este dispositivo. Desinstalar borra el diario. Valores orientativos de USDA FoodData Central y Open Food Facts (ODbL, fotos CC BY-SA).",
